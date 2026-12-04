@@ -1,25 +1,73 @@
-![Image2Item — draw one picture; it becomes a game item, or an enemy that walks, hops and flies](docs/title.jpg)
+<p align="center"><img src="docs/title.jpg" alt="Image2Item — draw one picture; it becomes a game item, or an enemy that walks, hops and flies" width="100%"></p>
 
-# Image2Item
+<h1 align="center">Image2Item</h1>
 
-**Draw one picture. It becomes an item you can put in a game — or an enemy that walks, hops and flies.**
+<p align="center">
+  <b>Draw one picture. It becomes an item you can put in a game — or an enemy that walks, hops and flies.</b><br>
+  Two Google Colab notebooks turn a single drawing into a 3D model, sized and facing the right way,<br>
+  with bones and motions for an enemy. No modelling, no rigging, no animating by hand.
+</p>
 
-[日本語](README.ja.md)
+<p align="center"><b>English</b> | <a href="README.ja.md">日本語</a></p>
 
-![The cucumber soldier walks, the crow flaps as it hops and flies, the fish biscuit and the feast tin float and turn](docs/media/playground.webp)
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
+  <img alt="Runs on Google Colab, L4 GPU" src="https://img.shields.io/badge/Google%20Colab-L4%20GPU-f9ab00?logo=googlecolab&logoColor=white">
+  <img alt="No modelling or rigging by hand" src="https://img.shields.io/badge/modelling%20by%20hand-none-blue">
+  <img alt="Viewer: three.js r180" src="https://img.shields.io/badge/three.js-r180-black">
+  <img alt="Sample pictures drawn by Claude Fable 5.2" src="https://img.shields.io/badge/sample%20pictures-Claude%20Fable%205.2-d97757">
+  <a href="docs/runs/README.md"><img alt="Run records included" src="https://img.shields.io/badge/run%20records-SHA--256-8a2be2"></a>
+</p>
 
-The four drawings (left) went in; the 3D models (right, and moving above) came out of Google Colab. Video: [docs/media/playground.mp4](docs/media/playground.mp4). The drawings were made by Claude Fable 5.2 (an AI by Anthropic) as SVG code, at the author's direction. The shapes, colours, bones and motions of the 3D models are exactly what the programs in this repository produced ([run records](docs/runs/README.md)).
+<p align="center">
+  <a href="https://colab.research.google.com/github/ntakafumi/ImageToItem/blob/main/01_Image_to_Item.ipynb"><img alt="Open notebook 01 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a> <sub>01 picture → item</sub>
+  &nbsp;&nbsp;
+  <a href="https://colab.research.google.com/github/ntakafumi/ImageToItem/blob/main/02_Image_to_Enemy.ipynb"><img alt="Open notebook 02 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a> <sub>02 picture → enemy</sub>
+</p>
 
-Image2Item is two notebooks that run on Google Colab.
+<p align="center"><img src="docs/media/playground.webp" width="100%" alt="On a plain ground a cucumber soldier walks, a crow in a red scarf flaps as it hops and another flies overhead, while a fish biscuit and a feast tin float and turn"></p>
 
-| Notebook | What goes in | What comes out |
-|---|---|---|
-| **01 Picture to item** | a picture of one thing | a GLB of the right size and facing, and a JSON that says what it does (one more life, say) |
-| **02 Picture to enemy** | a picture of a two-legged character standing in an A pose, or of a character with its wings spread | a GLB with bones and clips (idle, walk, hop, flap, hop and flap, fly; four wingbeat clips for a winged character), and a JSON |
+<p align="center"><sub>Everything moving here came from the four drawings in the title picture. The shapes, colours, bones and motions are exactly what the programs in this repository produced on Google Colab — <a href="docs/runs/README.md">the run records</a> hold the logs and SHA-256 of every file. The drawings were made by Claude Fable 5.2 (an AI by Anthropic) as SVG code, at the author's direction. Video: <a href="docs/media/playground.mp4">playground.mp4</a>.</sub></p>
 
-The repository is **[github.com/ntakafumi/ImageToItem](https://github.com/ntakafumi/ImageToItem)** (the repository is named ImageToItem; the project is called Image2Item).
+## One drawing in. A game piece out.
 
-It is meant to go with [Image2Playable](https://github.com/ntakafumi/ImageToPlayable), which makes the hero, and [HakoniwaCity](https://github.com/ntakafumi/hakoniwa-city), which makes the town.
+Plenty of tools turn a picture into a 3D shape. Image2Item goes on until the thing can be **dropped into a game**.
+
+- **An item is ready to place.** It comes out at the height you ask for, in metres, facing +Z, standing on y = 0, centred — with a JSON that says what it does (life +1, score, time).
+- **An enemy already moves.** Bones go in, and six motions come with it: idle, walk, hop, flap, hop-flap and fly (four for a winged character, whose wings alone move). A JSON says how fast each one travels and how high it rises, so a game can move it without guessing.
+- **Wings flap.** Draw a character with its wings spread and bones go into the wings; it flaps as it hops and as it flies.
+- **Start from a pencil drawing.** [Prompts](docs/REDRAW_PROMPTS.md) are included for having an AI turn a drawing on paper into an illustration that makes good 3D.
+- **It tells you when a picture will not work.** A check runs on every picture: arms stuck to the body, no gap between the legs, a shape that will come out as a flat sheet.
+- **See it before you use it.** Each notebook ends with a page where you put what you made on a ground with the mouse and watch it move.
+- **Nothing is hidden.** What went wrong on the way, what is still rough, and what has not been checked are written down [below](#what-went-wrong-on-the-way-and-what-was-done).
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/loop-cucumber-walk.webp" alt="The cucumber soldier walks (bones by TokenRig, motion from the game's walking enemy)"><br><sub>The cucumber soldier walks (bones by TokenRig, motion from the game's walking enemy)</sub></td>
+    <td width="50%"><img src="docs/media/loop-crow-hop.webp" alt="The crow flaps as it hops (wing bones placed by rule)"><br><sub>The crow flaps as it hops (wing bones placed by rule)</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/loop-crow-fly.webp" alt="The same crow, flying"><br><sub>The same crow, flying</sub></td>
+    <td><img src="docs/media/loop-items.webp" alt="Items float and turn: the fish biscuit (life +1) and the feast tin (life +3)"><br><sub>Items float and turn: the fish biscuit (life +1) and the feast tin (life +3)</sub></td>
+  </tr>
+</table>
+
+The camera follows for the film; the motions are the ones stored in the GLB, played as a game would play them.
+
+## Drawing by drawing
+
+One picture went in on the left. What came out is on the right, seen from the front, from behind, and moving.
+
+<p><img src="docs/media/pair-cucumber.jpg" width="100%" alt="Cucumber soldier — front, back, walking, hopping"><br><sub>Cucumber soldier — front, back, walking, hopping</sub></p>
+
+<p><img src="docs/media/pair-crow.jpg" width="100%" alt="Crow — front, back, flapping, flying"><br><sub>Crow — front, back, flapping, flying</sub></p>
+
+<p><img src="docs/media/pair-fish-biscuit.jpg" width="100%" alt="Fish biscuit — quarter, front, side, back"><br><sub>Fish biscuit — quarter, front, side, back</sub></p>
+
+<p><img src="docs/media/pair-feast-tin.jpg" width="100%" alt="Feast tin — quarter, front, side, back"><br><sub>Feast tin — quarter, front, side, back</sub></p>
+
+
+The side a picture does not show is a guess: the back takes a blurred version of the front's colours. See [what is still rough](#what-it-does-not-do-yet-and-what-is-still-rough).
 
 ## Try it with the sample pictures
 
@@ -57,6 +105,35 @@ The notebooks check these when you choose the picture and tell you what does not
 ```bash
 python3 tools/check_picture.py my-enemy.png --kind enemy
 ```
+
+## The settings
+
+Each notebook is a column of cells with a few boxes to fill in. These are the ones that matter.
+
+| Setting | Notebook | What it does |
+|---|---|---|
+| `PICTURE_PATH` | both | The picture. `examples/…` for a sample; leave it empty to choose a file from your computer. |
+| `SEED` | both | A different number gives a different shape from the same picture. The quickest thing to try when a shape comes out wrong. |
+| `DETAIL` | both | `light` (the default): fewer triangles and a smaller colour picture, 15 to 40 MB. `full`: 55 MB and more. |
+| `PAINT_BACK` | both | Paints the back and the sides, which the picture does not show, with the body colours of the front. |
+| `HEIGHT_M` | both | How tall it should be in the game, in metres. |
+| `EFFECT`, `VALUE` | 01 | What the item does: `life`, `score`, `time` or `none`, and by how much. Written into the JSON. |
+| `THICKEN` | 01 | Makes a thin shape thicker front to back. `auto` does it only when the shape came out as a sheet. |
+| `LEVEL` | 01 | Sets a leaning shape level. A thing drawn from above comes out leaning toward the viewer; `auto` finds the lean and takes it out. |
+| `BODY` | 02 | `arms and legs` for a two-legged character in an A pose; `wings` for a character with its wings spread. |
+| `MOVES` | 02 | Which ways of moving this enemy has: `walker`, `hopper`, `flapper`, `flyer`, or several. Written into the JSON. |
+
+## How a drawing becomes a game piece
+
+1. **The picture is checked and prepared.** The background is removed and the picture is set square. Problems that will spoil the result are named.
+2. **A shape is made from it.** [Pixal3D](https://huggingface.co/raven38/pixal3d-sv-q8_0-v1) (run through pixal3d.cpp) makes a textured mesh from the one view.
+3. **The triangles are turned outward.** A lighter mesh comes out with about a third of its triangles facing inward; they are turned by looking at the shape from 26 directions (`tools/mesh_tidy.py`). Small bits floating apart from the body are removed.
+4. **The picture is laid back on the front.** The colours of the drawing are projected onto the side it shows (`tools/pixal3d_refine`).
+5. **The back and sides are painted.** They take the body colours of the front; places no camera reaches take the colour of the nearest painted spot on the surface (`tools/paint_back.py`).
+6. **An item is finished.** Turned to face +Z, levelled, thickened if it is a sheet, scaled to the height asked for, and set on the ground (`tools/finish_item.py`). The JSON is written beside it.
+7. **An enemy gets bones.** With `BODY = arms and legs`, TokenRig places a skeleton; with `BODY = wings`, the roots of the wings are found from the shape and bones are placed by rule (`tools/wing_rig.py`).
+8. **The motions go in.** The directions of the limbs, frame by frame, are carried over from the motion reference, then the feet, the joints and the clearance from the ground are corrected and checked (`tools/transfer10j.py` and the steps after it).
+9. **You look at it.** A viewer for the one thing, and a ground to put everything on.
 
 ## What comes out
 
@@ -105,8 +182,6 @@ They are those of the Shiitakemu, the enemies of the author's game **TakaBounce 
 The winged Shiitakemu swings small wings on its back forwards and backwards. Image2Item keeps **the timing and the size** of that swing and turns it into **the rise and fall of the arms**, which are the wings of a character drawn as above.
 
 ## What actually came out
-
-![The four sample pictures: a cucumber soldier, a crow in a red scarf, a fish biscuit, a feast tin (drawn by Claude Fable 5.2 as SVG code)](docs/examples.jpg)
 
 The four sample pictures, taken from picture to finished file on a Google Colab L4 GPU (4 December 2026). **Each is exactly what the programs produced; no file was touched up by hand, by a person or by an AI.** The SHA-256 of the pictures that went in, of the GLBs that came out and of the programs used, with the full log of every step, are in [docs/runs/](docs/runs/README.md).
 
@@ -163,7 +238,35 @@ Set down plainly. The same things will happen with your pictures.
 - **To try another GPU**, set the environment variable `IMAGE2ITEM_ANY_GPU=1`: the check of the GPU's name is then skipped (in a notebook, put `import os; os.environ['IMAGE2ITEM_ANY_GPU'] = '1'` in the first cell). **Whether it then works has not been checked.** The 20 GB rule is not lifted by this (it is in `reference/setup_l4.py`).
 - **On a GPU machine of your own**: the notebooks are written for Colab (a work folder under `/content`, parts installed with `apt-get`, reading from Drive). With Linux and an NVIDIA GPU (one that takes the CUDA 12 development parts), calling the functions in `tools/` in the same order should work, but **it has never been run on such a machine**. Allow about 15 GB of disk for the weights and the engine. More CPU cores build the engine faster (12 minutes on Colab's 12).
 
-## License
+## The family
+
+Image2Item makes the things a hero meets. Two companion projects make the rest.
+
+| Project | What it makes |
+|---|---|
+| **[Image2Playable](https://github.com/ntakafumi/ImageToPlayable)** | The hero: one picture of a character becomes a rigged 3D model that idles, walks, runs and jumps. Image2Item is built on its tools. |
+| **[HakoniwaCity](https://github.com/ntakafumi/hakoniwa-city)** | The world: any place on the map becomes a 3D town to run through in the browser. |
+| **Image2Item** (this one) | The items to pick up and the enemies to meet. |
+
+If Image2Item is useful to you, a star helps other people find it.
+
+## What is in the box
+
+| Path | Contents |
+|---|---|
+| `01_Image_to_Item.ipynb`, `02_Image_to_Enemy.ipynb` | The two notebooks (`build_notebook.py` writes them) |
+| `tools/` | The steps: picture check, shape, tidy, paint, finish, bones, motions, checks |
+| `reference/` | The viewers and the put-down-and-watch page (three.js), and the set-up for the bones step |
+| `motions/` | The motion reference (limb directions only) and where it came from |
+| `examples/` | The four sample pictures, their SVG sources and `SHA256SUMS` |
+| `docs/DRAWING_GUIDE.md`, `docs/REDRAW_PROMPTS.md` | How to draw, and prompts for having a drawing redrawn |
+| `docs/runs/` | The record of each sample run: logs, reports, SHA-256 |
+| `docs/media/` | The pictures and films on this page |
+| `LICENSE`, `LICENSING.md`, `MOTIONS_LICENSE.md`, `THIRD_PARTY_NOTICES.md`, `LICENSES/` | Licenses |
+
+The messages the notebooks print are in Japanese and English; some of those inherited from Image2Playable are in Japanese only.
+
+## License and credits
 
 - Code and documentation: MIT, except `tools/animate10.py` (it calls Blender), which is GPL-3.0-or-later.
 - The motion reference `motions/creature-motion.json`: CC BY 4.0 ([MOTIONS_LICENSE.md](MOTIONS_LICENSE.md)). A GLB you make carries motion made from it: keep the credit ("Shiitakemu game-motion reference by Takafumi Nakanishi").
@@ -171,3 +274,7 @@ Set down plainly. The same things will happen with your pictures.
 - Takanyan, Taka and the Shiitakemu — pictures, models and names — are not covered by these licenses.
 - Software and weights fetched at run time keep their own terms: see [LICENSING.md](LICENSING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The parts limited to non-commercial use that Image2Playable's notebook 01 relies on (nvdiffrast and others) are not installed by Image2Item.
 - Put in only pictures you may use. These licenses give no right to use something made from a picture of someone else's character.
+- **Pictures and films on this page** (`docs/title.jpg`, `docs/media/`) were made with this program from the sample pictures and are released with them under CC BY 4.0.
+- **Made with** [Pixal3D](https://huggingface.co/raven38/pixal3d-sv-q8_0-v1) for the shape and TokenRig for the bones, both fetched when a notebook runs; three.js for the viewers. Their terms are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+If you use Image2Item in research or teaching, please cite it using [`CITATION.cff`](CITATION.cff).

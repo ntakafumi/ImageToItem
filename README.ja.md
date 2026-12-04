@@ -1,25 +1,73 @@
-![Image2Item — 絵を 1 枚描くと、ゲームのアイテムや、歩く・跳ねる・飛ぶ敵キャラになる](docs/title.jpg)
+<p align="center"><img src="docs/title.jpg" alt="Image2Item — 絵を 1 枚描くと、ゲームのアイテムや、歩く・跳ねる・飛ぶ敵キャラになる" width="100%"></p>
 
-# Image2Item
+<h1 align="center">Image2Item</h1>
 
-**絵を 1 枚描く。それが、ゲームに置けるアイテムと、歩く・跳ねる・飛ぶ敵キャラになります。**
+<p align="center">
+  <b>絵を 1 枚描く。それが、ゲームに置けるアイテムと、歩く・跳ねる・飛ぶ敵キャラになります。</b><br>
+  Google Colab のノートブック 2 冊が、1 枚の絵を、大きさと向きのそろった 3D モデルにします。<br>
+  敵キャラには骨と動きまで入ります。手でのモデリングも、骨入れも、アニメーション付けも要りません。
+</p>
 
-[English](README.md)
+<p align="center"><a href="README.md">English</a> | <b>日本語</b></p>
 
-![きゅうり兵が歩き、カラスが羽ばたいて跳ねる・飛ぶ。おさかなビスケットとごちそう缶が浮いて回る](docs/media/playground.webp)
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
+  <img alt="Runs on Google Colab, L4 GPU" src="https://img.shields.io/badge/Google%20Colab-L4%20GPU-f9ab00?logo=googlecolab&logoColor=white">
+  <img alt="No modelling or rigging by hand" src="https://img.shields.io/badge/modelling%20by%20hand-none-blue">
+  <img alt="Viewer: three.js r180" src="https://img.shields.io/badge/three.js-r180-black">
+  <img alt="Sample pictures drawn by Claude Fable 5.2" src="https://img.shields.io/badge/sample%20pictures-Claude%20Fable%205.2-d97757">
+  <a href="docs/runs/README.ja.md"><img alt="Run records included" src="https://img.shields.io/badge/run%20records-SHA--256-8a2be2"></a>
+</p>
 
-上の絵 4 枚（左）を入れて、Google Colab で出てきた 3D モデル（右と、動いている画面）です。動画は [docs/media/playground.mp4](docs/media/playground.mp4)。絵は、作者の指示で Claude Fable 5.2（Anthropic の AI）が SVG のコードとして描きました。3D の形・色・骨・動きは、このリポジトリのプログラムが作ったそのままです（[実行の記録](docs/runs/README.ja.md)）。
+<p align="center">
+  <a href="https://colab.research.google.com/github/ntakafumi/ImageToItem/blob/main/01_Image_to_Item.ipynb"><img alt="Open notebook 01 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a> <sub>01 絵からアイテム</sub>
+  &nbsp;&nbsp;
+  <a href="https://colab.research.google.com/github/ntakafumi/ImageToItem/blob/main/02_Image_to_Enemy.ipynb"><img alt="Open notebook 02 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a> <sub>02 絵から敵キャラ</sub>
+</p>
 
-Image2Item は、Google Colab で動く 2 冊のノートブックです。
+<p align="center"><img src="docs/media/playground.webp" width="100%" alt="地面の上で、きゅうり兵が歩き、赤いスカーフのカラスが羽ばたいて跳ね、もう 1 羽が上を飛び、おさかなビスケットとごちそう缶が浮いて回っている"></p>
 
-| ノートブック | 入れる物 | 出てくる物 |
-|---|---|---|
-| **01 絵からアイテム** | 物を 1 つ描いた絵 | 大きさと向きのそろった GLB と、効果（ライフ +1 など）を書いた JSON |
-| **02 絵から敵キャラ** | A の形で立つ二本足のキャラクターの絵、または翼を広げたキャラクターの絵 | 骨と動き（待つ・歩く・跳ねる・羽ばたく・羽ばたいて跳ねる・飛ぶ。翼のキャラクターは羽ばたきの 4 本）の入った GLB と JSON |
+<p align="center"><sub>ここで動いている物は全部、タイトル画像の 4 枚の絵から出てきました。形・色・骨・動きは、このリポジトリのプログラムが Google Colab で作ったそのままです（全工程のログと各ファイルの SHA-256 は<a href="docs/runs/README.ja.md">実行の記録</a>に）。絵は、作者の指示で Claude Fable 5.2（Anthropic の AI）が SVG のコードとして描きました。動画: <a href="docs/media/playground.mp4">playground.mp4</a></sub></p>
 
-リポジトリは **[github.com/ntakafumi/ImageToItem](https://github.com/ntakafumi/ImageToItem)** です（リポジトリ名は ImageToItem、呼び名は Image2Item）。
+## 絵を 1 枚入れると、ゲームの部品が出てくる
 
-主人公を作る [Image2Playable](https://github.com/ntakafumi/ImageToPlayable)、町を作る [HakoniwaCity](https://github.com/ntakafumi/hakoniwa-city) と組にして使う想定です。
+絵から 3D の形を作る道具は、たくさんあります。Image2Item は、**ゲームにそのまま置ける**所まで進めます。
+
+- **アイテムは、置くだけ。** 指定した高さ（メートル）で、正面が +Z、底が y = 0、真ん中が原点。何をする物か（ライフ +1、スコア、時間）を書いた JSON が付きます。
+- **敵キャラは、もう動いている。** 骨が入り、動きが 6 本付きます（待つ・歩く・跳ねる・羽ばたく・羽ばたいて跳ねる・飛ぶ。翼のキャラクターは翼だけが動く 4 本）。それぞれ「どの速さで進むか」「どれだけ体が上がるか」が JSON に書いてあるので、ゲームの側で当て推量をしなくて済みます。
+- **翼は羽ばたく。** 翼を広げたキャラクターを描くと、翼に骨が入り、跳ねながら、飛びながら羽ばたきます。
+- **鉛筆の絵から始められる。** 紙に描いた絵を、3D にしやすいイラストへ AI に描き直してもらうための[プロンプト](docs/REDRAW_PROMPTS.ja.md)を同梱しています。
+- **うまくいかない絵は、先に知らせる。** どの絵にも点検が走ります（腕が体にくっついている、脚の間にすき間がない、板のような形になる、など）。
+- **使う前に、見て確かめる。** どちらのノートブックも、最後に「作った物をマウスで地面に置いて、動いている所を見る」画面が出ます。
+- **隠していません。** 作る途中で起きた問題、残っている粗、まだ確かめていないことを、[下](#作っている途中で出た問題と直した所)に書いてあります。
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/loop-cucumber-walk.webp" alt="きゅうり兵が歩く（骨は TokenRig、動きはゲームの歩く敵から）"><br><sub>きゅうり兵が歩く（骨は TokenRig、動きはゲームの歩く敵から）</sub></td>
+    <td width="50%"><img src="docs/media/loop-crow-hop.webp" alt="カラスが羽ばたいて跳ねる（翼の骨は決まりで入れたもの）"><br><sub>カラスが羽ばたいて跳ねる（翼の骨は決まりで入れたもの）</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/loop-crow-fly.webp" alt="同じカラスが飛ぶ"><br><sub>同じカラスが飛ぶ</sub></td>
+    <td><img src="docs/media/loop-items.webp" alt="アイテムは浮いて回る: おさかなビスケット（ライフ +1）とごちそう缶（ライフ +3）"><br><sub>アイテムは浮いて回る: おさかなビスケット（ライフ +1）とごちそう缶（ライフ +3）</sub></td>
+  </tr>
+</table>
+
+撮影のためにカメラが追いかけています。動きは GLB に入っている物を、ゲームと同じやり方で再生しています。
+
+## 絵 1 枚ごとに
+
+左の絵を 1 枚入れて、出てきた物が右です（正面、後ろ、動いている所）。
+
+<p><img src="docs/media/pair-cucumber.jpg" width="100%" alt="きゅうり兵 — 正面、後ろ、歩く、跳ねる"><br><sub>きゅうり兵 — 正面、後ろ、歩く、跳ねる</sub></p>
+
+<p><img src="docs/media/pair-crow.jpg" width="100%" alt="カラス — 正面、後ろ、羽ばたく、飛ぶ"><br><sub>カラス — 正面、後ろ、羽ばたく、飛ぶ</sub></p>
+
+<p><img src="docs/media/pair-fish-biscuit.jpg" width="100%" alt="おさかなビスケット — 斜め、正面、横、後ろ"><br><sub>おさかなビスケット — 斜め、正面、横、後ろ</sub></p>
+
+<p><img src="docs/media/pair-feast-tin.jpg" width="100%" alt="ごちそう缶 — 斜め、正面、横、後ろ"><br><sub>ごちそう缶 — 斜め、正面、横、後ろ</sub></p>
+
+
+絵に見えていない側は当て推量です（裏は、表の色をぼかした色になります）。[残っている粗](#まだできないこと残っている粗)をご覧ください。
 
 ## まず同梱の絵で試す
 
@@ -57,6 +105,35 @@ Image2Item は、Google Colab で動く 2 冊のノートブックです。
 ```bash
 python3 tools/check_picture.py my-enemy.png --kind enemy
 ```
+
+## 設定できること
+
+ノートブックは、セルが縦に並んだものです。いくつかの欄に値を入れて、上から実行します。大事な欄は次のとおりです。
+
+| 欄 | ノートブック | 何をするか |
+|---|---|---|
+| `PICTURE_PATH` | 両方 | 入れる絵。同梱の絵は `examples/…`。空のままにすると、手元のファイルを選ぶ画面が出ます。 |
+| `SEED` | 両方 | 数字を変えると、同じ絵から違う形が出ます。形が気に入らない時に、いちばん早く試せること。 |
+| `DETAIL` | 両方 | `light`（既定）は三角形と色の絵を減らした軽い形で 15〜40 MB。`full` は 55 MB 以上。 |
+| `PAINT_BACK` | 両方 | 絵に描いていない裏と横を、表の体の色で塗ります。 |
+| `HEIGHT_M` | 両方 | ゲームの中での高さ（メートル）。 |
+| `EFFECT`、`VALUE` | 01 | アイテムの効果（`life`、`score`、`time`、`none`）と、その大きさ。JSON に書かれます。 |
+| `THICKEN` | 01 | 薄い形を前後に厚くします。`auto` は、板になった時だけ厚くします。 |
+| `LEVEL` | 01 | 傾いた形を水平に戻します。上から見て描いた物は手前に傾いて出るので、`auto` がその傾きを見つけて戻します。 |
+| `BODY` | 02 | `arms and legs` は A の形で立つ二本足のキャラクター、`wings` は翼を広げたキャラクター。 |
+| `MOVES` | 02 | この敵の動き方（`walker` 歩く、`hopper` 跳ねる、`flapper` 羽ばたいて跳ねる、`flyer` 飛ぶ。複数も可）。JSON に書かれます。 |
+
+## 絵がゲームの部品になるまで
+
+1. **絵を点検して、整える。** 背景を取り除き、正方形にそろえます。できあがりを悪くする点があれば、名前を挙げて知らせます。
+2. **絵から形を作る。** [Pixal3D](https://huggingface.co/raven38/pixal3d-sv-q8_0-v1)（pixal3d.cpp で動かす）が、1 つの向きの絵から、色の付いた形を作ります。
+3. **三角形を外向きにそろえる。** 軽い形は、三角形の約 3 分の 1 が裏返しで出てきます。26 方向から見て、向きをそろえます（`tools/mesh_tidy.py`）。体から離れて浮いた小さなかけらも取り除きます。
+4. **絵を表に貼り戻す。** 絵の色を、絵に見えている側へ映します（`tools/pixal3d_refine`）。
+5. **裏と横を塗る。** 表の体の色で塗り、どのカメラも届かない所は、表面のいちばん近い塗れた所の色で埋めます（`tools/paint_back.py`）。
+6. **アイテムを仕上げる。** 正面を +Z に向け、水平に戻し、板なら厚くし、指定の高さに合わせ、地面に立たせます（`tools/finish_item.py`）。そばに JSON を書きます。
+7. **敵キャラに骨を入れる。** `BODY = arms and legs` なら TokenRig が骨格を入れます。`BODY = wings` なら、翼の付け根を形から見つけて、決まりで骨を入れます（`tools/wing_rig.py`）。
+8. **動きを入れる。** 動きの参照から、手足の向きを 1 コマずつ移し、足・関節・地面からの浮きを直して、検査します（`tools/transfer10j.py` と、その後の工程）。
+9. **見て確かめる。** 1 つを回して見る画面と、全部を地面に置いて見る画面。
 
 ## 出てくるファイル
 
@@ -105,8 +182,6 @@ mixer.clipAction(clip(info.moves.flyer.move)).play();      // 毎フレーム mi
 羽シータケムは背中の小さな羽を前後に振ります。Image2Item では、その振りの**速さと大きさをそのまま**使い、向きを**腕（＝翼）の上下**に置きかえています。
 
 ## 実際に動かした結果
-
-![同梱の絵 4 枚: きゅうり兵、赤いスカーフのカラス、おさかなビスケット、ごちそう缶（Claude Fable 5.2 が SVG のコードとして描いた絵）](docs/examples.jpg)
 
 同梱の絵 4 枚を、Google Colab の L4 GPU で、絵から最後まで通した結果です（2026 年 12 月 4 日）。**どれもプログラムが出したそのままで、人や AI が手で直したファイルはありません。** 入れた絵・出てきた GLB・使ったプログラムの SHA-256 と全工程のログを [docs/runs/](docs/runs/README.ja.md) に置いてあります。
 
@@ -163,7 +238,35 @@ mixer.clipAction(clip(info.moves.flyer.move)).play();      // 毎フレーム mi
 - **ほかの GPU で試す時**は、環境変数 `IMAGE2ITEM_ANY_GPU=1` を付けると、GPU の名前の確認を飛ばして先へ進みます（ノートブックなら、最初のセルに `import os; os.environ['IMAGE2ITEM_ANY_GPU'] = '1'`）。**動くかどうかは確かめていません。** 20 GB の決まりはこれでは外れません（`reference/setup_l4.py` の中にあります）。
 - **手元の GPU マシンで動かす場合**: ノートブックは Colab を前提に書いてあります（`/content` に作業フォルダーを作る、`apt-get` で部品を入れる、Drive を読む）。Linux と NVIDIA の GPU（CUDA 12 系の開発用の部品が入るもの）があれば、`tools/` の関数を同じ順に呼ぶことで動くはずですが、**手元のマシンではまだ一度も動かしていません**。ディスクは、重みとエンジンで 15 GB ほど見てください。CPU は多いほどエンジンの組み立てが速くなります（Colab の 12 コアで 12 分）。
 
-## ライセンス
+## なかま
+
+Image2Item が作るのは、主人公が出会う物です。残りは、組になる 2 つのプロジェクトが作ります。
+
+| プロジェクト | 作る物 |
+|---|---|
+| **[Image2Playable](https://github.com/ntakafumi/ImageToPlayable)** | 主人公。キャラクターの絵 1 枚が、待つ・歩く・走る・跳ぶ、骨入りの 3D モデルになります。Image2Item は、この道具の上に作ってあります。 |
+| **[HakoniwaCity](https://github.com/ntakafumi/hakoniwa-city)** | 世界。地図の上のどこでも、ブラウザーで走り回れる 3D の町になります。 |
+| **Image2Item**（これ） | 拾うアイテムと、出会う敵キャラ。 |
+
+役に立ったら、スターを付けていただけると、ほかの人が見つけやすくなります。
+
+## 入っている物
+
+| 場所 | 中身 |
+|---|---|
+| `01_Image_to_Item.ipynb`、`02_Image_to_Enemy.ipynb` | 2 冊のノートブック（`build_notebook.py` が書き出します） |
+| `tools/` | 各工程（絵の点検、形、向きそろえ、塗り、仕上げ、骨、動き、検査） |
+| `reference/` | 見る画面と「置いて動かして見る」画面（three.js）、骨入れの準備 |
+| `motions/` | 動きの参照（手足の向きだけ）と、その出どころ |
+| `examples/` | 同梱の絵 4 枚、元の SVG、`SHA256SUMS` |
+| `docs/DRAWING_GUIDE.ja.md`、`docs/REDRAW_PROMPTS.ja.md` | 絵の描き方と、描き直してもらうためのプロンプト |
+| `docs/runs/` | 同梱の例を作った時の記録（ログ、報告、SHA-256） |
+| `docs/media/` | このページの画像と動画 |
+| `LICENSE`、`LICENSING.md`、`MOTIONS_LICENSE.md`、`THIRD_PARTY_NOTICES.md`、`LICENSES/` | ライセンス |
+
+ノートブックが出す文は、日本語と英語です。Image2Playable から受け継いだ部分には、日本語だけの文もあります。
+
+## ライセンスとクレジット
 
 - コードと文書: MIT。ただし `tools/animate10.py`（Blender の機能を使う）は GPL-3.0-or-later。
 - 動きの参照 `motions/creature-motion.json`: CC BY 4.0（[MOTIONS_LICENSE.md](MOTIONS_LICENSE.md)）。作った GLB には、この動きから作った動きが入ります。表示（"Shiitakemu game-motion reference by Takafumi Nakanishi"）を残してください。
@@ -171,3 +274,7 @@ mixer.clipAction(clip(info.moves.flyer.move)).play();      // 毎フレーム mi
 - たかにゃん、Taka、シータケムの絵・モデル・名前は、このライセンスの対象外です。
 - 実行時に取ってくるソフトと重みには、それぞれの条件があります。[LICENSING.md](LICENSING.md) と [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を見てください。Image2Playable のノートブック 01 が使う、非商用に限られた部品（nvdiffrast など）は、Image2Item では入れません。
 - 入れる絵は、使ってよい絵だけにしてください。他人のキャラクターを描いた絵から作った物を使う権利は、このライセンスからは生まれません。
+- **このページの画像と動画**（`docs/title.jpg`、`docs/media/`）は、同梱の絵からこのプログラムで作ったもので、絵と同じ CC BY 4.0 です。
+- **使っている物**: 形は [Pixal3D](https://huggingface.co/raven38/pixal3d-sv-q8_0-v1)、骨は TokenRig（どちらもノートブックの実行時に取ってきます）、見る画面は three.js。それぞれの条件は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にあります。
+
+研究や授業で使う時は、[`CITATION.cff`](CITATION.cff) で引用してください。
