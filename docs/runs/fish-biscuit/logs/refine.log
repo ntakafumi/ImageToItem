@@ -1,0 +1,11 @@
+Aligning source and refining the texture; large GLBs may take several minutes.
+{
+  "aligned_outline_iou": 0.8844844606324676,
+  "highlight_texels": 15,
+  "triangles": 79674,
+  "rgb_mae_raw_projection_and_refined": [
+    29.606208499335988,
+    8.284238047808765,
+    8.279457171314741
+  ]
+}

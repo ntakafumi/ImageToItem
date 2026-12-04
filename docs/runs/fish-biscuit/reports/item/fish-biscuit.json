@@ -1,0 +1,26 @@
+{
+  "schema": "hakoniwa-item-v0",
+  "name": "fish-biscuit",
+  "model": "fish-biscuit.glb",
+  "effect": "life",
+  "value": 1.0,
+  "size": {
+    "width": 0.8238,
+    "height": 0.5,
+    "depth": 0.2
+  },
+  "radius": 0.4119,
+  "front": "+Z",
+  "up": "+Y",
+  "origin": "bottom centre",
+  "units": "metres",
+  "scale_applied": 0.92523,
+  "turned_to_front_degrees": 180.0,
+  "sheet_squared_degrees": 0.4,
+  "thin": false,
+  "thickened_by": 1.787,
+  "levelled_degrees": 0.0,
+  "model_sha256": "b8c50756918b06f0037728ff249e097647066aeb5158f3cf71db2390b3cc5b8e",
+  "source_glb_sha256": "9d61cbd23630dfe49cb6cfdbf2bd0fcbc02151fa08613a0222d8ae94d4199020",
+  "picture_sha256": "2953df2c487ed99bf1ef77185ea4eaaaa58e69c11e2c07ce256b888af4689e2a"
+}

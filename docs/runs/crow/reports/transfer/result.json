@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "rig": "wings by rule",
+  "validation": {
+    "direction_gate_passed": null,
+    "numeric_gate_passed": null
+  },
+  "motion_sha256": "c721b6d7727f3d38e852165998a2bb908bbd58bef7d0522f9d314b346c5c3b1c"
+}

@@ -1,0 +1,239 @@
+{
+ "schema": "image2item-run-record-v0",
+ "name": "cucumber",
+ "made_by": "the programs listed under \"programs\", run by the command under \"command\"; no file was edited by hand or written by a language model",
+ "command": [
+  "/usr/bin/python3",
+  "/content/i2i/enemy_job.py",
+  "cucumber",
+  "examples/enemy-cucumber.png",
+  "1.0",
+  "walker",
+  "128",
+  "2048",
+  "42"
+ ],
+ "started_utc": "2026-12-04T12:05:30Z",
+ "finished_utc": "2026-12-04T12:37:01Z",
+ "machine": {
+  "gpu": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "cpu_count": 12,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "hostname": "b61fff876364",
+  "colab": true,
+  "colab_release": "release-colab-external-images_20261202-060054_RC00"
+ },
+ "picture": {
+  "path": "/content/drive/MyDrive/Colab Notebooks/GameCreation/Image2Item/examples/enemy-cucumber.png",
+  "sha256": "5b6505b15d20695bc8732ac59491f6b8860ae7cbbfe7d83bb941ceff6048e7fc",
+  "bytes": 348181
+ },
+ "prepared_picture": {
+  "path": "generated/model.svviews/input.png",
+  "sha256": "fbfebed91b98363056de563222b0e9833344fca85c5512d0c804193766eb11f7"
+ },
+ "outputs": [
+  {
+   "name": "model.refined.glb",
+   "sha256": "a8c5e0f0a9ce83d5a82d4f024f51f89cb1f5d05f73cdd4ec8b60a819e2a4eda0",
+   "bytes": 19744424
+  },
+  {
+   "name": "model.front-only.glb",
+   "sha256": "418127aa1581f3e99cc89db70f877ece2c62ca0482790c9a27b9208c575ded53",
+   "bytes": 20461736
+  },
+  {
+   "name": "model.glb",
+   "sha256": "39337c43a81bf1b6299aceaa933089b4bbb8d0691fdb8fcc9fca4dcf9663b345",
+   "bytes": 26351672
+  },
+  {
+   "name": "rigged.glb",
+   "sha256": "8249034ff4e8af935e249d6c132a3738fa1c180103d28dacaab66dbc4d1cc391",
+   "bytes": 24922176
+  },
+  {
+   "name": "cucumber.json",
+   "sha256": "89ea14c66b5542520b89dd1993f4c41068a2c23c9537ed4cd4a163693825696e",
+   "bytes": 1710
+  },
+  {
+   "name": "cucumber.glb",
+   "sha256": "7d50a27668d3820be91d7396b37bd388ae7297df9231b943156dab25564e43f3",
+   "bytes": 39397336
+  }
+ ],
+ "logs": [
+  {
+   "name": "dependencies.log",
+   "sha256": "c14993b521191b3131154f62770ff35fd02680bbf11f4090c2d9a8607047cc36",
+   "bytes": 612
+  },
+  {
+   "name": "generation.log",
+   "sha256": "5844aa8f5a49836b4f0a2e9157a06ee64a39e4ec16fa9b542cd57793a94e1f55",
+   "bytes": 40327
+  },
+  {
+   "name": "imports.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "name": "orientation.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "name": "paint-back.log",
+   "sha256": "96b285477c85e1c39700754a4fa2dd78cc9767ec79f93925891b8daa035fcf4e",
+   "bytes": 189
+  },
+  {
+   "name": "refine.log",
+   "sha256": "aaa57bb1ced9043304b61c9ea471566327ddaa978d2f612ba6036e0320d8df4c",
+   "bytes": 292
+  },
+  {
+   "name": "rig.log",
+   "sha256": "b06488693e1ca6024b70984e93f07a320ea3555f50e97bb4e4e6fa1081e6b9de",
+   "bytes": 3108
+  },
+  {
+   "name": "setup.log",
+   "sha256": "70bcd4f9b6199c6c73b3ee749d4396b3b1a10b9f9b2c9358888c8cd60eaa55cf",
+   "bytes": 26706
+  },
+  {
+   "name": "tidy.log",
+   "sha256": "fb5708b4f607475fb77e391d129ff57c9aea320fe6102ee119c9b3d829960fa4",
+   "bytes": 203
+  },
+  {
+   "name": "transfer.log",
+   "sha256": "d7fc5640606a0b4dad5eabaaf14728ed66437f4eb0643532fd3ac483a1ac648b",
+   "bytes": 3258
+  },
+  {
+   "name": "venv.log",
+   "sha256": "225e120b5898f061274eecedd3d38694d32228f8d55dec02e3c49e788d9ad7bf",
+   "bytes": 356
+  }
+ ],
+ "reports": [
+  {
+   "name": "generated/generation.json",
+   "sha256": "e69717831a24355568a37e7538bf4d317062aeacd1d1a5fa52cb7e7e34ead520"
+  },
+  {
+   "name": "generated/model.svviews/transforms.json",
+   "sha256": "00d608ffd101759b22b1df964ae40443239914366c561c93b6584569483c6daf"
+  },
+  {
+   "name": "input-record.json",
+   "sha256": "4a7b121bf142ec764cd083acfcd2582cfb14eaf35984827e139130938bdb19ba"
+  },
+  {
+   "name": "refined/comparison.json",
+   "sha256": "c9b56826019e289faf0fa079717bc0b2ed5fd4ea1f5509762b228785fab74d31"
+  },
+  {
+   "name": "refined/model.painted.back.json",
+   "sha256": "96b285477c85e1c39700754a4fa2dd78cc9767ec79f93925891b8daa035fcf4e"
+  },
+  {
+   "name": "source-record.json",
+   "sha256": "324c6b307d25f163d0615312f4cd3f909700ee0feb9470c3c01b9bffe82bc295"
+  },
+  {
+   "name": "transfer/character/animation-report.json",
+   "sha256": "38230efb9a0c5c699fe9ca9750c8e8849b63775796d44a16ae92707746d2085c"
+  },
+  {
+   "name": "transfer/character/arms-report.json",
+   "sha256": "03bbff4d4345ad3d45a4aea78d546215d4c549d6298fa95e7ddf10eb30a3d6fe"
+  },
+  {
+   "name": "transfer/character/character.json",
+   "sha256": "ee5b6a62717eddf12069b726bac3d926e46ef0651ba02b54ec047b9e9cbd94ee"
+  },
+  {
+   "name": "transfer/character/foot-contact-report.json",
+   "sha256": "428da0a2818b470b80a9e939fd40e3c2c3455e0cf934acafe49635ebfa013b12"
+  },
+  {
+   "name": "transfer/character/validation-report.json",
+   "sha256": "6450778b911e31c65c3038d7429d5d02aa78680ee200d0be62219bedba28bb89"
+  },
+  {
+   "name": "transfer/prepared/animation-report.json",
+   "sha256": "e9a302c981803510482d70c566c02694e8486b8a548685ce6841bfd84d8c6969"
+  },
+  {
+   "name": "transfer/prepared/character.json",
+   "sha256": "0d7c01a6281794fa80606fc1df4b20f49a715c36783e6dc07ed6f6f9459a629f"
+  },
+  {
+   "name": "transfer/result.json",
+   "sha256": "f33e0c0cc0480789ec07ad6f979df06ad76b7c63d58db596fc6063db284e1ce2"
+  },
+  {
+   "name": "web/enemy.json",
+   "sha256": "89ea14c66b5542520b89dd1993f4c41068a2c23c9537ed4cd4a163693825696e"
+  }
+ ],
+ "programs": {
+  "tools/animate10.py": "6ca03e10a9387e213fcf1cdbcfccd528df8bc2d1ddc45ea7ec47cb0947529ab4",
+  "tools/arms10d.py": "f0fff521a6cc2e9bd9e6eb96d633326600d18ab3ba86dea29bc58a56fe9273cf",
+  "tools/author/build_reference.py": "5dde8e7722daca1ce95a0037873b0a05b60cb5d8e1d2e2df50479ff6f794c283",
+  "tools/author/extract_ref.py": "162748f8a483918c8e1ee2d9bfc9ca37d8995d8493dcfc2bd1b82406aaa3ee1c",
+  "tools/calibrate_feet10n.py": "ccff8cf81af045adaba85d65bbcccf2cd365c4319c703cd1ce2bed55d3e2a9dd",
+  "tools/check_picture.py": "6e78dd0a05a12729ba128618069166c21a6b346f9e3fc2623f0a9670a50d87fd",
+  "tools/colab_runtime.py": "71687b3b68af7ce532abe67fb686c65947176f7050b9b5ca52984ccf1afe048e",
+  "tools/finish_item.py": "a11819d862f8f89a7b5308bc79350ed50edd179bc81b22d2ae5dd3f2ff57c6ab",
+  "tools/glb10.py": "b4e8869240389479cd3f267e1e49aa6148b098fc722beec2d2baa3035b0bb7e0",
+  "tools/joint_correctives10j.py": "37b90a6ecdd36e111c26bf6186334a2584247707082d15b779241671ec1e3850",
+  "tools/mesh_tidy.py": "73bd331a880096108de68d242f25b0bbd026e04d0d57a1b614b9d5fe6dfb249e",
+  "tools/orient_pixal_input.py": "9dc7cb54cf08502bcc1b91556fdea894171e54fc0b966a2db20c6912557b1535",
+  "tools/paint_back.py": "af8f6452d725af901c49a34d1eb726d34045ae048a688da7ca5c368f9e3aa5fc",
+  "tools/pixal3d_generate.py": "f2cd3dc509522b5f5e95fdb2ab148a5ac7247f4641b55cc5f75ac0ec4325e635",
+  "tools/pixal3d_refine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tools/pixal3d_refine/__main__.py": "04e3cf4f04fca7f778e9064f7b960098521fafb9b3609165dd30edcbf6309419",
+  "tools/pixal3d_refine/compare.py": "45c3412d85e30ba5bb98840256f9665b7f2570f4f649c7aaf03d5dd6a85dec20",
+  "tools/pixal3d_refine/photo_paint.py": "93fea9c23655f5bafe2ea84e6606186db049f9dcdc537cc3ccc27514d01eebdf",
+  "tools/pixal3d_refine/repair.py": "ea47f3dae4e1f6a56817465cfff85e66255a78c263187627392df14f64fab40f",
+  "tools/pixal3d_refine/view_align.py": "5febd1433c2f3a0eb5bd60e920e6e76c15b0b4e14000cb46effb753586de47e7",
+  "tools/prepare_transfer.py": "75a93fd40698a71646c73bd21dcec82049b25cb65ebb027ce6b0bca33d18f6f8",
+  "tools/preserve_clearance10n.py": "8072c941d8839e4d5f3fc8dc1a4fa5bc5d318c1966d7aaa352ec68f4d35e2193",
+  "tools/rig_to_creature.py": "8eadbbda291560314b5cfb3ec57e3c31801e0fb50535fd5e856a9be5e3a61adf",
+  "tools/semantic10l.py": "6f65d48ff0a74b4db936b10a84d0f11e3924680a641170f40dfd6c4b97fb6a71",
+  "tools/topology10.py": "36fa67737af4a0b192245b4b4aaf10197412cd29975925e2f679505849cb6874",
+  "tools/transfer10j.py": "a70475c2da66f165b45dccd51f48cceb30fec338be81366f1e28054c360172eb",
+  "tools/validate10j.py": "d69f09e29cde01a1a2517b1e4923822a1e6688df2ef0068149c18e015e618944",
+  "tools/wing_rig.py": "0127850c8d4c8304f2951725c5fd75f987f89ae731594b00e10df0edf4fbb3ed",
+  "reference/enemy-viewer.html": "23c0e04778e4cbf73f8070b2584c123c64614be8f378147d9306841092ea9a36",
+  "reference/item-viewer.html": "335bd9c17ae0a4e41cfbdc055f2fb30167bc2deebd50687580d4621b47dbea9d",
+  "reference/pixal3d_models.json": "76cc2b0d0a69597bc05495424071d10069a02e4ef770737f0ba65e20dcaca836",
+  "reference/playground.html": "74b101c3bbd800098ccd65deaa10f7b3b214d29c9adec6710101229149363b89",
+  "reference/rig_mesh.py": "358dcfd8b782edeacb63f26f59a9a09e548a48d921f9854e8e48870a56dc23ce",
+  "reference/setup_l4.py": "3ec704f6e963ad1ff1bd7461bb1d02886e1e57776c45038f729b92c7bd594ac8",
+  "motions/creature-motion.json": "c721b6d7727f3d38e852165998a2bb908bbd58bef7d0522f9d314b346c5c3b1c",
+  "motions/provenance.json": "8219213bbcf18529e95910c54a1957ae3087cc5ef62e3e5d720d7ed4151521bc"
+ },
+ "engine": {
+  "pixal3d_cli": "-rwxr-xr-x 1 root root 2259376 Dec  4 12:17 /content/image2item/pixal3d/build-sm89/trellis-cli",
+  "pixal3d_commit": "",
+  "weights": "323657920 ./models/pixal3d/dinov3.gguf\n1334656 ./models/pixal3d/pixal3d_naf.gguf\n1476761760 ./models/pixal3d/pixal3d_shape_flow_1024_sv.gguf\n1476761760 ./models/pixal3d/pixal3d_shape_flow_512_sv.gguf\n1426559744 ./models/pixal3d/pixal3d_ss_flow_sv.gguf\n1476813984 ./models/pixal3d/pixal3d_tex_flow_1024_sv.gguf\n881361568 ./models/pixal3d/shape_dec.gguf\n147379392 ./models/pixal3d/ss_dec.gguf\n881344576 ./models/pixal3d/tex_dec.gguf"
+ },
+ "extra": {
+  "kind": "enemy",
+  "body": "arms and legs",
+  "decim": 128,
+  "atlas": 2048,
+  "seed": 42,
+  "fov_degrees": 20.0,
+  "moves": "walker"
+ }
+}

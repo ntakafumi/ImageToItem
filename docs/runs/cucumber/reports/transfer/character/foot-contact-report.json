@@ -1,0 +1,36 @@
+{
+  "reference_sha256": "24ae3350437a6d3cdb410eb7d58f08f97d466d5867e03ba3cf4860d40540d7b3",
+  "method": "same-character source clearance preservation",
+  "records": [
+    {
+      "clip": "Idle_preview",
+      "maximum_vertical_adjustment": 0.04547913963289558,
+      "preserved_source_clearance_peak": 9.457254837585971e-08
+    },
+    {
+      "clip": "Walk_preview",
+      "maximum_vertical_adjustment": 0.05905248450259193,
+      "preserved_source_clearance_peak": 0.0650260708714509
+    },
+    {
+      "clip": "Hop_preview",
+      "maximum_vertical_adjustment": 0.058897773534090425,
+      "preserved_source_clearance_peak": 0.5855809957274428
+    },
+    {
+      "clip": "Flap_preview",
+      "maximum_vertical_adjustment": 0.04547913963289558,
+      "preserved_source_clearance_peak": 9.457254837585971e-08
+    },
+    {
+      "clip": "HopFlap_preview",
+      "maximum_vertical_adjustment": 0.058897773534090425,
+      "preserved_source_clearance_peak": 0.5855809957274428
+    },
+    {
+      "clip": "Fly_preview",
+      "maximum_vertical_adjustment": 0.046499039077258886,
+      "preserved_source_clearance_peak": 0.10409096161115028
+    }
+  ]
+}

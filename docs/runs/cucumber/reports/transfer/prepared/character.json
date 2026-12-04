@@ -1,0 +1,11 @@
+{
+  "modes": {
+    "idle": {},
+    "walk": {},
+    "jog": {},
+    "run": {},
+    "jump": {}
+  },
+  "height": 2.2,
+  "validation_passed": false
+}

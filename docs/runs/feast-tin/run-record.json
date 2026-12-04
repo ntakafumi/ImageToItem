@@ -1,0 +1,178 @@
+{
+ "schema": "image2item-run-record-v0",
+ "name": "tin",
+ "made_by": "the programs listed under \"programs\", run by the command under \"command\"; no file was edited by hand or written by a language model",
+ "command": [
+  "/usr/bin/python3",
+  "/content/i2i/light_job.py",
+  "tin",
+  "item",
+  "examples/item-feast-tin.png",
+  "128",
+  "2048"
+ ],
+ "started_utc": "2026-12-04T11:36:11Z",
+ "finished_utc": "2026-12-04T11:43:29Z",
+ "machine": {
+  "gpu": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "cpu_count": 12,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "hostname": "4747d13793f4",
+  "colab": true,
+  "colab_release": "release-colab-external-images_20261202-060054_RC00"
+ },
+ "picture": {
+  "path": "/content/drive/MyDrive/Colab Notebooks/GameCreation/Image2Item/examples/item-feast-tin.png",
+  "sha256": "b38611b60c2fa3a84a2d7d0214512b252753db4a3f2574a6f1bed839757cd14b",
+  "bytes": 354557
+ },
+ "prepared_picture": {
+  "path": "generated/model.svviews/input.png",
+  "sha256": "4c524f2d937d825ae3307c7e6d0d8902a91ba262115f873488e63f71a8b53f1a"
+ },
+ "outputs": [
+  {
+   "name": "model.refined.glb",
+   "sha256": "57170728d4da4e88ce6546852703b551a5fab7357f324a3e3bc7ac24270535e4",
+   "bytes": 29601744
+  },
+  {
+   "name": "model.front-only.glb",
+   "sha256": "a6b89d4563e3921ba89e118ea64c954d8364e5e5468ea4a1b19dd72f7dbf21a6",
+   "bytes": 30667840
+  },
+  {
+   "name": "model.glb",
+   "sha256": "d39f1b264f1ef2456b3ccd094c7c783117f978d96eb6cdd085ee343247754632",
+   "bytes": 38456104
+  },
+  {
+   "name": "feast-tin.glb",
+   "sha256": "a1f2b6df064dd9ead61eb418f86144bd296f2f4bf0463228cb73cec3c71ffeb4",
+   "bytes": 29601860
+  },
+  {
+   "name": "feast-tin.json",
+   "sha256": "3e3d1a7d69b8d6302b6f5be763503a4b4a5414fef55ab1f75a7843012dba9908",
+   "bytes": 730
+  }
+ ],
+ "logs": [
+  {
+   "name": "dependencies.log",
+   "sha256": "3870ecaedc4436f284bf53bd84322220c7995534f792baff0264312faa9d815a",
+   "bytes": 100
+  },
+  {
+   "name": "finish.log",
+   "sha256": "89d2a4db5676d085a762bea85e48b90d69cd5222401083710b7b31a930db6cd9",
+   "bytes": 207
+  },
+  {
+   "name": "generation.log",
+   "sha256": "2aff16fa11f9ab5e77df513d50b91320c2b1c8c2cbfe7031ce8e1cddeb7c29d2",
+   "bytes": 8731
+  },
+  {
+   "name": "imports.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "name": "paint-back.log",
+   "sha256": "f2724ef76a6bb6ab1d8559e8880ba7586cb6587b69bc648b3802447b36a6a066",
+   "bytes": 187
+  },
+  {
+   "name": "refine.log",
+   "sha256": "7cddfaa86c15666642b383fa50db974bec05ffb61da8cf7c4bf937b11a5c6882",
+   "bytes": 293
+  },
+  {
+   "name": "tidy.log",
+   "sha256": "2977fabe42489b498a92b30f41724d18e2e1d7ea1d09151435bbb22c631f9b13",
+   "bytes": 204
+  }
+ ],
+ "reports": [
+  {
+   "name": "generated/generation.json",
+   "sha256": "220d1669e8a381d974606d66c5a29926f4e4cf585c9d929182714f781e29f826"
+  },
+  {
+   "name": "generated/model.svviews/transforms.json",
+   "sha256": "00d608ffd101759b22b1df964ae40443239914366c561c93b6584569483c6daf"
+  },
+  {
+   "name": "input-record.json",
+   "sha256": "25d5c7e46585da7c3c914868a91c22f9eb65bbd63a905745f58c6e33996981a6"
+  },
+  {
+   "name": "item/feast-tin.json",
+   "sha256": "3e3d1a7d69b8d6302b6f5be763503a4b4a5414fef55ab1f75a7843012dba9908"
+  },
+  {
+   "name": "refined/comparison.json",
+   "sha256": "77bd82dcbde1ff491816942f463919e829987ca7b4a43f11f2609032ccb181f9"
+  },
+  {
+   "name": "refined/model.painted.back.json",
+   "sha256": "f2724ef76a6bb6ab1d8559e8880ba7586cb6587b69bc648b3802447b36a6a066"
+  },
+  {
+   "name": "source-record.json",
+   "sha256": "bb7b41543a8dd774d15c5ad9be2c4f89508114f7ae19c4f2ec705697f0c21b84"
+  }
+ ],
+ "programs": {
+  "tools/animate10.py": "6ca03e10a9387e213fcf1cdbcfccd528df8bc2d1ddc45ea7ec47cb0947529ab4",
+  "tools/arms10d.py": "f0fff521a6cc2e9bd9e6eb96d633326600d18ab3ba86dea29bc58a56fe9273cf",
+  "tools/author/build_reference.py": "5dde8e7722daca1ce95a0037873b0a05b60cb5d8e1d2e2df50479ff6f794c283",
+  "tools/author/extract_ref.py": "162748f8a483918c8e1ee2d9bfc9ca37d8995d8493dcfc2bd1b82406aaa3ee1c",
+  "tools/calibrate_feet10n.py": "ccff8cf81af045adaba85d65bbcccf2cd365c4319c703cd1ce2bed55d3e2a9dd",
+  "tools/check_picture.py": "6e78dd0a05a12729ba128618069166c21a6b346f9e3fc2623f0a9670a50d87fd",
+  "tools/colab_runtime.py": "71687b3b68af7ce532abe67fb686c65947176f7050b9b5ca52984ccf1afe048e",
+  "tools/finish_item.py": "a11819d862f8f89a7b5308bc79350ed50edd179bc81b22d2ae5dd3f2ff57c6ab",
+  "tools/glb10.py": "b4e8869240389479cd3f267e1e49aa6148b098fc722beec2d2baa3035b0bb7e0",
+  "tools/joint_correctives10j.py": "37b90a6ecdd36e111c26bf6186334a2584247707082d15b779241671ec1e3850",
+  "tools/mesh_tidy.py": "73bd331a880096108de68d242f25b0bbd026e04d0d57a1b614b9d5fe6dfb249e",
+  "tools/orient_pixal_input.py": "9dc7cb54cf08502bcc1b91556fdea894171e54fc0b966a2db20c6912557b1535",
+  "tools/paint_back.py": "af8f6452d725af901c49a34d1eb726d34045ae048a688da7ca5c368f9e3aa5fc",
+  "tools/pixal3d_generate.py": "f2cd3dc509522b5f5e95fdb2ab148a5ac7247f4641b55cc5f75ac0ec4325e635",
+  "tools/pixal3d_refine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tools/pixal3d_refine/__main__.py": "04e3cf4f04fca7f778e9064f7b960098521fafb9b3609165dd30edcbf6309419",
+  "tools/pixal3d_refine/compare.py": "45c3412d85e30ba5bb98840256f9665b7f2570f4f649c7aaf03d5dd6a85dec20",
+  "tools/pixal3d_refine/photo_paint.py": "93fea9c23655f5bafe2ea84e6606186db049f9dcdc537cc3ccc27514d01eebdf",
+  "tools/pixal3d_refine/repair.py": "ea47f3dae4e1f6a56817465cfff85e66255a78c263187627392df14f64fab40f",
+  "tools/pixal3d_refine/view_align.py": "5febd1433c2f3a0eb5bd60e920e6e76c15b0b4e14000cb46effb753586de47e7",
+  "tools/prepare_transfer.py": "75a93fd40698a71646c73bd21dcec82049b25cb65ebb027ce6b0bca33d18f6f8",
+  "tools/preserve_clearance10n.py": "8072c941d8839e4d5f3fc8dc1a4fa5bc5d318c1966d7aaa352ec68f4d35e2193",
+  "tools/rig_to_creature.py": "8eadbbda291560314b5cfb3ec57e3c31801e0fb50535fd5e856a9be5e3a61adf",
+  "tools/semantic10l.py": "6f65d48ff0a74b4db936b10a84d0f11e3924680a641170f40dfd6c4b97fb6a71",
+  "tools/topology10.py": "36fa67737af4a0b192245b4b4aaf10197412cd29975925e2f679505849cb6874",
+  "tools/transfer10j.py": "a70475c2da66f165b45dccd51f48cceb30fec338be81366f1e28054c360172eb",
+  "tools/validate10j.py": "d69f09e29cde01a1a2517b1e4923822a1e6688df2ef0068149c18e015e618944",
+  "tools/wing_rig.py": "0127850c8d4c8304f2951725c5fd75f987f89ae731594b00e10df0edf4fbb3ed",
+  "reference/enemy-viewer.html": "23c0e04778e4cbf73f8070b2584c123c64614be8f378147d9306841092ea9a36",
+  "reference/item-viewer.html": "335bd9c17ae0a4e41cfbdc055f2fb30167bc2deebd50687580d4621b47dbea9d",
+  "reference/pixal3d_models.json": "76cc2b0d0a69597bc05495424071d10069a02e4ef770737f0ba65e20dcaca836",
+  "reference/playground.html": "74b101c3bbd800098ccd65deaa10f7b3b214d29c9adec6710101229149363b89",
+  "reference/rig_mesh.py": "358dcfd8b782edeacb63f26f59a9a09e548a48d921f9854e8e48870a56dc23ce",
+  "reference/setup_l4.py": "3ec704f6e963ad1ff1bd7461bb1d02886e1e57776c45038f729b92c7bd594ac8",
+  "motions/creature-motion.json": "c721b6d7727f3d38e852165998a2bb908bbd58bef7d0522f9d314b346c5c3b1c",
+  "motions/provenance.json": "8219213bbcf18529e95910c54a1957ae3087cc5ef62e3e5d720d7ed4151521bc"
+ },
+ "engine": {
+  "pixal3d_cli": "-rwxr-xr-x 1 root root 2259376 Dec  4 11:17 /content/image2item/pixal3d/build-sm89/trellis-cli",
+  "pixal3d_commit": "",
+  "weights": "323657920 ./models/pixal3d/dinov3.gguf\n1334656 ./models/pixal3d/pixal3d_naf.gguf\n1476761760 ./models/pixal3d/pixal3d_shape_flow_1024_sv.gguf\n1476761760 ./models/pixal3d/pixal3d_shape_flow_512_sv.gguf\n1426559744 ./models/pixal3d/pixal3d_ss_flow_sv.gguf\n1476813984 ./models/pixal3d/pixal3d_tex_flow_1024_sv.gguf\n881361568 ./models/pixal3d/shape_dec.gguf\n147379392 ./models/pixal3d/ss_dec.gguf\n881344576 ./models/pixal3d/tex_dec.gguf"
+ },
+ "extra": {
+  "kind": "item",
+  "decim": 128,
+  "atlas": 2048,
+  "seed": 42,
+  "fov_degrees": 20.0
+ }
+}

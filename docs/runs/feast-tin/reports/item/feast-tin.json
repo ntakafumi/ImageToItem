@@ -1,0 +1,26 @@
+{
+  "schema": "hakoniwa-item-v0",
+  "name": "feast-tin",
+  "model": "feast-tin.glb",
+  "effect": "life",
+  "value": 3.0,
+  "size": {
+    "width": 0.6148,
+    "height": 0.6,
+    "depth": 0.6037
+  },
+  "radius": 0.3074,
+  "front": "+Z",
+  "up": "+Y",
+  "origin": "bottom centre",
+  "units": "metres",
+  "scale_applied": 0.72174,
+  "turned_to_front_degrees": 180.0,
+  "sheet_squared_degrees": null,
+  "thin": false,
+  "thickened_by": 1.0,
+  "levelled_degrees": -13.0,
+  "model_sha256": "a1f2b6df064dd9ead61eb418f86144bd296f2f4bf0463228cb73cec3c71ffeb4",
+  "source_glb_sha256": "57170728d4da4e88ce6546852703b551a5fab7357f324a3e3bc7ac24270535e4",
+  "picture_sha256": "80183d952054a6a33f6d3080001e4bcd6e03f95a20b87bfcf2bc39d62ebddb26"
+}

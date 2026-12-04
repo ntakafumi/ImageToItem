@@ -1,0 +1,35 @@
+{
+  "filename": "item-fish-biscuit.png",
+  "original_sha256": "a44df9a606c062cf0e8a0644509a4edf297ca796140c99e25f02c74f412f7e4d",
+  "prepared_sha256": "2953df2c487ed99bf1ef77185ea4eaaaa58e69c11e2c07ce256b888af4689e2a",
+  "check": {
+    "picture": "/content/image2item/jobs/939cfdc59dd6/input.png",
+    "kind": "item",
+    "size": [
+      1024,
+      1024
+    ],
+    "background": "plain",
+    "fills": 0.489,
+    "symmetry": 0.807,
+    "notes": [],
+    "good": [
+      {
+        "ja": "大きさ 1024×1024",
+        "en": "Size 1024x1024"
+      },
+      {
+        "ja": "背景は 無地",
+        "en": "Background: plain"
+      },
+      {
+        "ja": "画面に占める高さ 49%",
+        "en": "Fills 49% of the height"
+      },
+      {
+        "ja": "全体が絵の中に入っています",
+        "en": "All of it is inside the picture"
+      }
+    ]
+  }
+}

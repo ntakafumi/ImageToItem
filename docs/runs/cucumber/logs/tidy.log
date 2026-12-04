@@ -1,0 +1,12 @@
+{
+  "primitives": [
+    {
+      "triangles": 132518,
+      "turned": 28387,
+      "seen_from_outside": 90649,
+      "lumps": 1,
+      "floating_bits_removed": 0,
+      "triangles_removed": 0
+    }
+  ]
+}

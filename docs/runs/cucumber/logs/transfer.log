@@ -1,0 +1,45 @@
+Stage: animate10.py
+12:30:08 | INFO: Data are loaded, start creating Blender stuff
+12:30:08 | INFO: Blender create Mesh node Mesh_0
+12:30:10 | INFO: glTF import finished in 1.74s
+ERROR Draco mesh compression is not available because library could not be found at /content/i2i/4.3/python/lib/python3.11/site-packages/libextern_draco.so
+12:30:15 | INFO: Starting glTF 2.0 export
+12:30:15 | INFO: Extracting primitive: Mesh_0
+12:30:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:30:16 | INFO: Primitives created: 1
+12:30:16 | INFO: Finished glTF 2.0 export in 1.5332558155059814 s
+
+Normalized bind pose and semantic mapping exported
+Stage: transfer10j.py
+Idle_preview full amplitude; max direction error 0.0
+Walk_preview full amplitude; max direction error 0.0
+Hop_preview full amplitude; max direction error 0.0
+Flap_preview full amplitude; max direction error 1e-05
+HopFlap_preview full amplitude; max direction error 1e-05
+Fly_preview full amplitude; max direction error 1e-05
+Stage: calibrate_feet10n.py
+Neutral foot frame correction: {'left': 23.996679030230396, 'right': 24.68568600583341}
+Stage: joint_correctives10j.py
+Joint corrective sampled: Idle_preview
+Joint corrective sampled: Walk_preview
+Joint corrective sampled: Hop_preview
+Joint corrective sampled: Flap_preview
+Joint corrective sampled: HopFlap_preview
+Joint corrective sampled: Fly_preview
+{'vertices': 15559, 'total_vertices': 258322, 'basis_count': 20, 'retained_energy': 0.9996300625945832, 'max_compression_error_world_approx': 0.0032167902038665102, 'maximum_joint_displacement': 0.04910339204909126, 'bone_tracks_unchanged': True, 'global_amplitude': 1.0, 'scope': 'joint neighbourhoods only; no hand/head correction; no rotation attenuation'}
+Stage: preserve_clearance10n.py
+Contact recalibration: {'clip': 'Idle_preview', 'maximum_vertical_adjustment': 0.04547913963289558, 'preserved_source_clearance_peak': 9.457254837585971e-08}
+Contact recalibration: {'clip': 'Walk_preview', 'maximum_vertical_adjustment': 0.05905248450259193, 'preserved_source_clearance_peak': 0.0650260708714509}
+Contact recalibration: {'clip': 'Hop_preview', 'maximum_vertical_adjustment': 0.058897773534090425, 'preserved_source_clearance_peak': 0.5855809957274428}
+Contact recalibration: {'clip': 'Flap_preview', 'maximum_vertical_adjustment': 0.04547913963289558, 'preserved_source_clearance_peak': 9.457254837585971e-08}
+Contact recalibration: {'clip': 'HopFlap_preview', 'maximum_vertical_adjustment': 0.058897773534090425, 'preserved_source_clearance_peak': 0.5855809957274428}
+Contact recalibration: {'clip': 'Fly_preview', 'maximum_vertical_adjustment': 0.046499039077258886, 'preserved_source_clearance_peak': 0.10409096161115028}
+Stage: validate10j.py
+数値検査: character 要確認
+Idle_preview 伸長p99= 1.575 床の最低位置= -0.0
+Walk_preview 伸長p99= 1.718 床の最低位置= 0.0
+Hop_preview 伸長p99= 1.648 床の最低位置= -0.0
+Flap_preview 伸長p99= 1.906 床の最低位置= -0.0
+HopFlap_preview 伸長p99= 1.928 床の最低位置= -0.0
+Fly_preview 伸長p99= 1.955 床の最低位置= 0.0
+OUTPUT /content/image2item/jobs/490be721337e/transfer/character/character.glb

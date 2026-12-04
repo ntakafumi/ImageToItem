@@ -1,0 +1,12 @@
+{
+  "runtime": "d1b4926452f9e09702b891db5f05acc845e153ed",
+  "ggml": "737e88f25d4f62254f3b7a726fd9663036cc94da",
+  "source_sha256": "e219df5946d7533a9e712a166a0b607753993e062c45330aff5f3416df355092",
+  "prepared_sha256": "709a808e3b0e6a3726b97ce8a71281181a2e339a6b01eb9942cdab5accf1dcb8",
+  "model_sha256": "372b23edb92f13608846c59c1903d9ef6d1dcfd038002bbe6fa67ed2eefca744",
+  "weight_revision": "46d399ac986f45a0d7f5b1ca5058614d8729a131",
+  "seed": 42,
+  "fov_degrees": 20.0,
+  "resolution": 1024,
+  "background": "birefnet-lite"
+}

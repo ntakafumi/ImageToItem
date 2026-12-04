@@ -1,0 +1,10 @@
+{
+  "aligned_outline_iou": 0.9840262386101596,
+  "highlight_texels": 0,
+  "triangles": 125044,
+  "rgb_mae_raw_projection_and_refined": [
+    25.976347697603924,
+    4.05200383859617,
+    4.05200383859617
+  ]
+}

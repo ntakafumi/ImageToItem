@@ -1,0 +1,4 @@
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.13.16 interpreter at: /usr/bin/python3
+Creating virtual environment at: /content/image2item/pixal3d/venv-uv
+Activate with: source /content/image2item/pixal3d/venv-uv/bin/activate

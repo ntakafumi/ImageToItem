@@ -1,0 +1,50 @@
+{
+  "filename": "enemy-cucumber.png",
+  "original_sha256": "5b6505b15d20695bc8732ac59491f6b8860ae7cbbfe7d83bb941ceff6048e7fc",
+  "prepared_sha256": "099b4356946721a6863dd2a93be6f4c63897842d70004e68ec59f79f6912e689",
+  "check": {
+    "picture": "/content/image2item/jobs/490be721337e/input.png",
+    "kind": "enemy",
+    "size": [
+      1024,
+      1024
+    ],
+    "background": "plain",
+    "fills": 0.896,
+    "symmetry": 0.986,
+    "arms_apart": 0.46,
+    "legs_apart": 0.9,
+    "a_pose": true,
+    "notes": [],
+    "good": [
+      {
+        "ja": "大きさ 1024×1024",
+        "en": "Size 1024x1024"
+      },
+      {
+        "ja": "背景は 無地",
+        "en": "Background: plain"
+      },
+      {
+        "ja": "画面に占める高さ 90%",
+        "en": "Fills 90% of the height"
+      },
+      {
+        "ja": "全体が絵の中に入っています",
+        "en": "All of it is inside the picture"
+      },
+      {
+        "ja": "正面向き（左右の対称 99%）",
+        "en": "Front view (symmetry 99%)"
+      },
+      {
+        "ja": "腕が体から離れています",
+        "en": "Arms are clear of the body"
+      },
+      {
+        "ja": "脚が 2 本に分かれています",
+        "en": "Two legs, apart"
+      }
+    ]
+  }
+}

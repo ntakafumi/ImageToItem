@@ -1,0 +1,22 @@
+Using Python 3.13.16 environment at: /content/image2item/pixal3d/venv-uv
+Resolved 8 packages in 187ms
+Downloading pillow (6.3MiB)
+Downloading onnxruntime (22.5MiB)
+Downloading opencv-python-headless (51.5MiB)
+Downloading scipy (34.0MiB)
+Downloading numpy (15.8MiB)
+ Downloaded pillow
+ Downloaded numpy
+ Downloaded onnxruntime
+ Downloaded scipy
+ Downloaded opencv-python-headless
+Prepared 8 packages in 996ms
+Installed 8 packages in 25ms
+ + flatbuffers==25.12.19
+ + numpy==2.2.6
+ + onnxruntime==1.30.0
+ + opencv-python-headless==4.12.0.88
+ + packaging==26.4
+ + pillow==11.3.0
+ + protobuf==7.36.2
+ + scipy==1.16.2

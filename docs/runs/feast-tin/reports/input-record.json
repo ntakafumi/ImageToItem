@@ -1,0 +1,35 @@
+{
+  "filename": "item-feast-tin.png",
+  "original_sha256": "b38611b60c2fa3a84a2d7d0214512b252753db4a3f2574a6f1bed839757cd14b",
+  "prepared_sha256": "80183d952054a6a33f6d3080001e4bcd6e03f95a20b87bfcf2bc39d62ebddb26",
+  "check": {
+    "picture": "/content/image2item/jobs/4ac4671c27e9/input.png",
+    "kind": "item",
+    "size": [
+      1024,
+      1024
+    ],
+    "background": "plain",
+    "fills": 0.659,
+    "symmetry": 1.0,
+    "notes": [],
+    "good": [
+      {
+        "ja": "大きさ 1024×1024",
+        "en": "Size 1024x1024"
+      },
+      {
+        "ja": "背景は 無地",
+        "en": "Background: plain"
+      },
+      {
+        "ja": "画面に占める高さ 66%",
+        "en": "Fills 66% of the height"
+      },
+      {
+        "ja": "全体が絵の中に入っています",
+        "en": "All of it is inside the picture"
+      }
+    ]
+  }
+}

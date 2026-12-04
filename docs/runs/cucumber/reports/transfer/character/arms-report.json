@@ -1,0 +1,49 @@
+{
+  "both_arms_present": true,
+  "validation_passed": false,
+  "method": "Taka direction transfer",
+  "clips": [
+    {
+      "name": "Idle_preview",
+      "maximum_direction_error_degrees": 3.91248236030638e-06,
+      "global_amplitude": 1.0,
+      "local_angle_limits": {},
+      "maximum_contact_correction": 0.029189469597017872
+    },
+    {
+      "name": "Walk_preview",
+      "maximum_direction_error_degrees": 4.26886823125797e-06,
+      "global_amplitude": 1.0,
+      "local_angle_limits": {},
+      "maximum_contact_correction": 0.061307766211280534
+    },
+    {
+      "name": "Hop_preview",
+      "maximum_direction_error_degrees": 3.818191820832846e-06,
+      "global_amplitude": 1.0,
+      "local_angle_limits": {},
+      "maximum_contact_correction": 0.060402193797171114
+    },
+    {
+      "name": "Flap_preview",
+      "maximum_direction_error_degrees": 8.748576518413899e-06,
+      "global_amplitude": 1.0,
+      "local_angle_limits": {},
+      "maximum_contact_correction": 0.029189469597017872
+    },
+    {
+      "name": "HopFlap_preview",
+      "maximum_direction_error_degrees": 8.664856156940836e-06,
+      "global_amplitude": 1.0,
+      "local_angle_limits": {},
+      "maximum_contact_correction": 0.060402193797171114
+    },
+    {
+      "name": "Fly_preview",
+      "maximum_direction_error_degrees": 9.84619801707684e-06,
+      "global_amplitude": 1.0,
+      "local_angle_limits": {},
+      "maximum_contact_correction": 0.05815650617311986
+    }
+  ]
+}

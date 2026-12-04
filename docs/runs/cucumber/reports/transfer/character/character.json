@@ -1,0 +1,207 @@
+{
+  "modes": {
+    "idle": {
+      "method": "taka-game-retarget10j",
+      "cycle_seconds": 3.0416666666666665,
+      "suggested_speed": 0.0,
+      "vertical_motion": false,
+      "game_rate": 1.0,
+      "speed_method": "Taka natural-gait reference speed; target foot-contact IK is not applied"
+    },
+    "walk": {
+      "method": "taka-game-retarget10j",
+      "cycle_seconds": 1.0416666666666667,
+      "suggested_speed": 0.8,
+      "vertical_motion": false,
+      "game_rate": 1.0,
+      "speed_method": "Taka natural-gait reference speed; target foot-contact IK is not applied"
+    },
+    "jog": {},
+    "run": {},
+    "jump": {},
+    "hop": {
+      "method": "taka-game-retarget10j",
+      "cycle_seconds": 1.375,
+      "suggested_speed": 1.0,
+      "vertical_motion": true,
+      "game_rate": 1.0,
+      "speed_method": "Taka natural-gait reference speed; target foot-contact IK is not applied"
+    },
+    "flap": {
+      "method": "taka-game-retarget10j",
+      "cycle_seconds": 3.0416666666666665,
+      "suggested_speed": 0.0,
+      "vertical_motion": false,
+      "game_rate": 1.0,
+      "speed_method": "Taka natural-gait reference speed; target foot-contact IK is not applied"
+    },
+    "hopflap": {
+      "method": "taka-game-retarget10j",
+      "cycle_seconds": 1.375,
+      "suggested_speed": 1.0,
+      "vertical_motion": true,
+      "game_rate": 1.0,
+      "speed_method": "Taka natural-gait reference speed; target foot-contact IK is not applied"
+    },
+    "fly": {
+      "method": "taka-game-retarget10j",
+      "cycle_seconds": 3.0416666666666665,
+      "suggested_speed": 1.6,
+      "vertical_motion": true,
+      "game_rate": 1.0,
+      "speed_method": "Taka natural-gait reference speed; target foot-contact IK is not applied"
+    }
+  },
+  "height": 2.2,
+  "validation_passed": false,
+  "game_profile": {
+    "mode": "creature",
+    "walk_speed": 0.8,
+    "hop_speed": 1.0,
+    "fly_speed": 1.6
+  },
+  "output_sha256": "7d50a27668d3820be91d7396b37bd388ae7297df9231b943156dab25564e43f3",
+  "locomotion": "Shiitakemu game clip direction transfer",
+  "motion_license": "CC-BY-4.0",
+  "motion_attribution": "Shiitakemu game-motion reference by Takafumi Nakanishi",
+  "label": "prepared",
+  "scope": "Full source directions retained; validation-report.json gives geometry checks",
+  "motion_reference_sha256": "c721b6d7727f3d38e852165998a2bb908bbd58bef7d0522f9d314b346c5c3b1c",
+  "mode_provenance": {
+    "idle": {
+      "method": "taka-game-retarget10j",
+      "source_clip": "authored clip Idle (normal.glb)",
+      "global_amplitude": 1.0
+    },
+    "walk": {
+      "method": "taka-game-retarget10j",
+      "source_clip": "authored clip Walk (normal.glb)",
+      "global_amplitude": 1.0
+    },
+    "hop": {
+      "method": "taka-game-retarget10j",
+      "source_clip": "authored clip Hop (normal.glb)",
+      "global_amplitude": 1.0
+    },
+    "flap": {
+      "method": "taka-game-retarget10j",
+      "source_clip": "authored clip Wing_Flap (fly.glb)",
+      "global_amplitude": 1.0
+    },
+    "hopflap": {
+      "method": "taka-game-retarget10j",
+      "source_clip": "authored clip Hop_Flap (hop.glb)",
+      "global_amplitude": 1.0
+    },
+    "fly": {
+      "method": "taka-game-retarget10j",
+      "source_clip": "authored clip Fly (fly.glb)",
+      "global_amplitude": 1.0
+    }
+  },
+  "rigging_status": "predicted_biped_with_taka_motion",
+  "clips": [
+    {
+      "name": "Idle_preview",
+      "max_edge_over_height": 0.03548017176725849,
+      "edge_ratio_p99": 1.575462776630117,
+      "max_edge_ratio": 3.923535980695928,
+      "fraction_edges_over_2": 0.0014989100249714678,
+      "min_y": -6.336782068067017e-08,
+      "sole_peak": 8.369294065156511e-08,
+      "hand_forward_span": {
+        "left": 0.0005011457398163277,
+        "right": 0.0005078160251621444
+      },
+      "foot_vertical_span_relative_hip": {
+        "left": 6.38987765477772e-08,
+        "right": 6.9768818444782e-08
+      }
+    },
+    {
+      "name": "Walk_preview",
+      "max_edge_over_height": 0.04025497512990386,
+      "edge_ratio_p99": 1.7177195499573483,
+      "max_edge_ratio": 4.477608389813983,
+      "fraction_edges_over_2": 0.0036602014510195386,
+      "min_y": 3.884007188113943e-10,
+      "sole_peak": 0.06502599061019784,
+      "hand_forward_span": {
+        "left": 0.13729393550902005,
+        "right": 0.1390173877680891
+      },
+      "foot_vertical_span_relative_hip": {
+        "left": 0.06941681576975872,
+        "right": 0.06971440620024821
+      }
+    },
+    {
+      "name": "Hop_preview",
+      "max_edge_over_height": 0.03870672198007273,
+      "edge_ratio_p99": 1.648039936228071,
+      "max_edge_ratio": 4.27464523896857,
+      "fraction_edges_over_2": 0.0024784881533241906,
+      "min_y": -2.3790915579185678e-08,
+      "sole_peak": 0.5855809775184283,
+      "hand_forward_span": {
+        "left": 1.2257950615657265e-07,
+        "right": 1.5998814388573646e-07
+      },
+      "foot_vertical_span_relative_hip": {
+        "left": 0.019453623569312406,
+        "right": 0.019453623309224954
+      }
+    },
+    {
+      "name": "Flap_preview",
+      "max_edge_over_height": 0.03868640291425108,
+      "edge_ratio_p99": 1.9059879939649005,
+      "max_edge_ratio": 4.783084877422949,
+      "fraction_edges_over_2": 0.007479001265677137,
+      "min_y": -6.336782068067017e-08,
+      "sole_peak": 8.369294065156511e-08,
+      "hand_forward_span": {
+        "left": 6.43369068575872e-08,
+        "right": 9.049800173133171e-08
+      },
+      "foot_vertical_span_relative_hip": {
+        "left": 6.38987765477772e-08,
+        "right": 6.9768818444782e-08
+      }
+    },
+    {
+      "name": "HopFlap_preview",
+      "max_edge_over_height": 0.03870672198007273,
+      "edge_ratio_p99": 1.9283490300197874,
+      "max_edge_ratio": 4.768692515201564,
+      "fraction_edges_over_2": 0.008116504492065418,
+      "min_y": -2.3790915579185678e-08,
+      "sole_peak": 0.5855809775184283,
+      "hand_forward_span": {
+        "left": 5.994105757578527e-08,
+        "right": 5.6670731551911047e-08
+      },
+      "foot_vertical_span_relative_hip": {
+        "left": 0.019453623569312406,
+        "right": 0.019453623309224954
+      }
+    },
+    {
+      "name": "Fly_preview",
+      "max_edge_over_height": 0.0416842483304336,
+      "edge_ratio_p99": 1.9552818916685981,
+      "max_edge_ratio": 5.162625846378635,
+      "fraction_edges_over_2": 0.008996569921664848,
+      "min_y": 1.110097930245857e-09,
+      "sole_peak": 0.10409100567322421,
+      "hand_forward_span": {
+        "left": 9.803870802682635e-08,
+        "right": 1.0242750583810967e-07
+      },
+      "foot_vertical_span_relative_hip": {
+        "left": 6.074329567118397e-08,
+        "right": 7.019307829425614e-08
+      }
+    }
+  ]
+}

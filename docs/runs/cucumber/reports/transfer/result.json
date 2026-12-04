@@ -1,0 +1,123 @@
+{
+  "status": "complete_with_warnings",
+  "model_sha256": "7d50a27668d3820be91d7396b37bd388ae7297df9231b943156dab25564e43f3",
+  "motion_sha256": "c721b6d7727f3d38e852165998a2bb908bbd58bef7d0522f9d314b346c5c3b1c",
+  "global_amplitude": 1.0,
+  "normalization": {
+    "yaw_degrees": 0.2981275868713266,
+    "source_sha256": "8249034ff4e8af935e249d6c132a3738fa1c180103d28dacaab66dbc4d1cc391"
+  },
+  "validation": {
+    "direction_gate_passed": true,
+    "source_sha256": "ef5b0cec01d69dbfc6754b7c78f3dd49912e3f7eee1d29f62c55abc5b776fcf6",
+    "output_sha256": "7d50a27668d3820be91d7396b37bd388ae7297df9231b943156dab25564e43f3",
+    "texture_bytes_identical": true,
+    "global_amplitude": 1.0,
+    "clips": [
+      {
+        "name": "Idle_preview",
+        "max_edge_over_height": 0.03548017176725849,
+        "edge_ratio_p99": 1.575462776630117,
+        "max_edge_ratio": 3.923535980695928,
+        "fraction_edges_over_2": 0.0014989100249714678,
+        "min_y": -6.336782068067017e-08,
+        "sole_peak": 8.369294065156511e-08,
+        "hand_forward_span": {
+          "left": 0.0005011457398163277,
+          "right": 0.0005078160251621444
+        },
+        "foot_vertical_span_relative_hip": {
+          "left": 6.38987765477772e-08,
+          "right": 6.9768818444782e-08
+        }
+      },
+      {
+        "name": "Walk_preview",
+        "max_edge_over_height": 0.04025497512990386,
+        "edge_ratio_p99": 1.7177195499573483,
+        "max_edge_ratio": 4.477608389813983,
+        "fraction_edges_over_2": 0.0036602014510195386,
+        "min_y": 3.884007188113943e-10,
+        "sole_peak": 0.06502599061019784,
+        "hand_forward_span": {
+          "left": 0.13729393550902005,
+          "right": 0.1390173877680891
+        },
+        "foot_vertical_span_relative_hip": {
+          "left": 0.06941681576975872,
+          "right": 0.06971440620024821
+        }
+      },
+      {
+        "name": "Hop_preview",
+        "max_edge_over_height": 0.03870672198007273,
+        "edge_ratio_p99": 1.648039936228071,
+        "max_edge_ratio": 4.27464523896857,
+        "fraction_edges_over_2": 0.0024784881533241906,
+        "min_y": -2.3790915579185678e-08,
+        "sole_peak": 0.5855809775184283,
+        "hand_forward_span": {
+          "left": 1.2257950615657265e-07,
+          "right": 1.5998814388573646e-07
+        },
+        "foot_vertical_span_relative_hip": {
+          "left": 0.019453623569312406,
+          "right": 0.019453623309224954
+        }
+      },
+      {
+        "name": "Flap_preview",
+        "max_edge_over_height": 0.03868640291425108,
+        "edge_ratio_p99": 1.9059879939649005,
+        "max_edge_ratio": 4.783084877422949,
+        "fraction_edges_over_2": 0.007479001265677137,
+        "min_y": -6.336782068067017e-08,
+        "sole_peak": 8.369294065156511e-08,
+        "hand_forward_span": {
+          "left": 6.43369068575872e-08,
+          "right": 9.049800173133171e-08
+        },
+        "foot_vertical_span_relative_hip": {
+          "left": 6.38987765477772e-08,
+          "right": 6.9768818444782e-08
+        }
+      },
+      {
+        "name": "HopFlap_preview",
+        "max_edge_over_height": 0.03870672198007273,
+        "edge_ratio_p99": 1.9283490300197874,
+        "max_edge_ratio": 4.768692515201564,
+        "fraction_edges_over_2": 0.008116504492065418,
+        "min_y": -2.3790915579185678e-08,
+        "sole_peak": 0.5855809775184283,
+        "hand_forward_span": {
+          "left": 5.994105757578527e-08,
+          "right": 5.6670731551911047e-08
+        },
+        "foot_vertical_span_relative_hip": {
+          "left": 0.019453623569312406,
+          "right": 0.019453623309224954
+        }
+      },
+      {
+        "name": "Fly_preview",
+        "max_edge_over_height": 0.0416842483304336,
+        "edge_ratio_p99": 1.9552818916685981,
+        "max_edge_ratio": 5.162625846378635,
+        "fraction_edges_over_2": 0.008996569921664848,
+        "min_y": 1.110097930245857e-09,
+        "sole_peak": 0.10409100567322421,
+        "hand_forward_span": {
+          "left": 9.803870802682635e-08,
+          "right": 1.0242750583810967e-07
+        },
+        "foot_vertical_span_relative_hip": {
+          "left": 6.074329567118397e-08,
+          "right": 7.019307829425614e-08
+        }
+      }
+    ],
+    "numeric_gate_passed": false,
+    "scope": "Finite poses, 30fps mesh edge strain, floor, joint excursions; no universal collision or visual guarantee"
+  }
+}

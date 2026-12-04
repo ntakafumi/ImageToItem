@@ -1,0 +1,46 @@
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching 2 files:  50%|█████     | 1/2 [00:03<00:03,  3.84s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:06<00:00,  3.45s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:06<00:00,  3.45s/it]
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.87it/s]
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 16.22it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  6.40it/s]
+Bottle v0.13.5 server starting up (using TornadoServer())...
+Listening on http://0.0.0.0:51105/
+Hit Ctrl-C to quit.
+
+/content/image2item/tokenrig-engine/SkinTokens/src/model/skin_vae/autoencoders/skin_fsq_cvae_model.py:83: FutureWarning: Accessing config attribute `cond_channels` directly via 'SkinFSQCVAEModel' object attribute is deprecated. Please access 'cond_channels' over 'SkinFSQCVAEModel's config object instead, e.g. 'unet.config.cond_channels'.
+  in_channels=self.embedder.out_dim + self.cond_channels,
+`torch_dtype` is deprecated! Use `dtype` instead!
+use flash attention 2.
+[Main] bpy_server is ready
+Loading model: experiments/articulation_xl_quantization_256_token_4/grpo_1400.ckpt, hf_path=None
+
+  0%|          | 0/1 [00:00<?, ?it/s]use flash attention 2.
+[SERVER] received load path: /content/image2item/jobs/490be721337e/mesh.glb
+Info: Deleted 2 data-block(s)
+12:28:41 | INFO: Data are loaded, start creating Blender stuff
+12:28:41 | INFO: Blender create Mesh node 0
+12:28:42 | INFO: glTF import finished in 0.32s
+/content/image2item/tokenrig-engine/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+[SERVER] received transfer path: /content/image2item/jobs/490be721337e/mesh.glb
+Info: No orphaned data-blocks to purge
+12:29:53 | INFO: Data are loaded, start creating Blender stuff
+12:29:53 | INFO: Blender create Mesh node 0
+12:29:54 | INFO: glTF import finished in 0.29s
+Info: No orphaned data-blocks to purge
+ERROR Draco mesh compression is not available because library could not be found at /content/image2item/tokenrig-engine/SkinTokens/4.3/python/lib/python3.11/site-packages/libextern_draco.so
+12:30:01 | INFO: Starting glTF 2.0 export
+12:30:01 | INFO: Extracting primitive: Mesh_0
+12:30:02 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:30:03 | INFO: Primitives created: 1
+12:30:03 | INFO: Finished glTF 2.0 export in 2.077054738998413 s
+
+100%|██████████| 1/1 [01:21<00:00, 81.49s/it]
+100%|██████████| 1/1 [01:21<00:00, 81.59s/it]
+[OK] Exported: /content/image2item/jobs/490be721337e/rigged.glb
+リグ付きメッシュ保存: /content/image2item/jobs/490be721337e/rigged.glb
