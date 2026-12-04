@@ -1,0 +1,42 @@
+{
+  "schema": "creature-motion-reference-provenance/1",
+  "reference_sha256": "c721b6d7727f3d38e852165998a2bb908bbd58bef7d0522f9d314b346c5c3b1c",
+  "reference_schema": "taka-game-reference/2",
+  "geometry_included": false,
+  "global_amplitude": 1.0,
+  "source": "Clips of the Shiitakemu (walking, hopping and winged) of the creator's game TakaBounce Campus 3D, read with tools/author/build_reference.py. Limb directions and trunk turns only.",
+  "wingbeat": "In Flap, HopFlap and Fly the arm directions are the wingbeat of the winged Shiitakemu, turned from its fore-and-aft swing to rise and fall (gain 1.6, rest 8 degrees above level).",
+  "clips": {
+    "Idle_preview": {
+      "seconds": 3.042,
+      "frames": 92,
+      "from_clip": "authored clip Idle (normal.glb)"
+    },
+    "Walk_preview": {
+      "seconds": 1.042,
+      "frames": 32,
+      "from_clip": "authored clip Walk (normal.glb)"
+    },
+    "Hop_preview": {
+      "seconds": 1.375,
+      "frames": 42,
+      "from_clip": "authored clip Hop (normal.glb)"
+    },
+    "Flap_preview": {
+      "seconds": 3.042,
+      "frames": 92,
+      "from_clip": "authored clip Wing_Flap (fly.glb)"
+    },
+    "HopFlap_preview": {
+      "seconds": 1.375,
+      "frames": 42,
+      "from_clip": "authored clip Hop_Flap (hop.glb)"
+    },
+    "Fly_preview": {
+      "seconds": 3.042,
+      "frames": 92,
+      "from_clip": "authored clip Fly (fly.glb)"
+    }
+  },
+  "license": "CC-BY-4.0"
+}

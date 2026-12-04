@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Image2Item, please cite it as below."
+title: "Image2Item: items and enemies for a 3D game from one drawing each"
+type: software
+authors:
+  - family-names: Nakanishi
+    given-names: Takafumi
+repository-code: "https://github.com/ntakafumi/ImageToItem"
+url: "https://github.com/ntakafumi/ImageToItem"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-05

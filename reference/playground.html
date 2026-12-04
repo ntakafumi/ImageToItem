@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image2Item — playground</title>
+<style>body{margin:0;overflow:hidden;font:14px system-ui,sans-serif;background:#dfeaf2;color:#22313a}canvas{display:block}#panel{position:absolute;top:12px;left:12px;background:#fffffff2;padding:14px 16px;border-radius:12px;width:310px;max-height:90vh;overflow:auto;line-height:1.6}button,a.btn{font:inherit;padding:7px 10px;margin:3px 3px 3px 0;border:1px solid #9fb3bf;border-radius:8px;background:#fff;cursor:pointer;color:inherit}button.on{background:#22313a;color:#fff}b{font-size:16px}small{display:block;color:#51626c;margin-top:6px}h4{margin:10px 0 2px;font-size:13px}#status{white-space:pre-wrap}#hud{position:absolute;right:14px;top:12px;background:#fffffff2;padding:8px 12px;border-radius:10px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<div id="panel"><b>置いて、動かして見る / Put down and watch</b><div id="status">読み込み中… / loading…</div>
+<h4>1. 置く物を選ぶ / choose what to put down</h4><div id="palette"></div>
+<h4>2. 地面をクリックして置く / click the ground</h4>
+<button id="undo">最後の 1 つを消す / remove the last</button><button id="clear">全部消す / remove all</button><button id="save">配置を保存 / save the layout</button>
+<small>ドラッグ: 回す ／ ホイール: 寄る・引く ／ 右ドラッグ: 横へ動かす。<br>アイテムは浮いて回ります。敵は置いた所を中心に行き来します（歩く・跳ねる・飛ぶ）。<br>Drag: turn. Wheel: zoom. Right-drag: pan. Items float and spin. Enemies go to and fro about where they were put (walk, hop, fly).</small></div>
+<div id="hud">x <span id="hx">–</span>　z <span id="hz">–</span></div>
+<script type="module">
+import * as THREE from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{OrbitControls}from'three/addons/controls/OrbitControls.js';
+const MOVE={walker:['歩く敵','walker'],hopper:['跳ねる敵','hopper'],flapper:['羽ばたいて跳ねる敵','flapper'],flyer:['飛ぶ敵','flyer']};
+const scene=new THREE.Scene();scene.background=new THREE.Color('#dfeaf2');scene.fog=new THREE.Fog('#dfeaf2',40,90);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.05,300),controls=new OrbitControls(camera,renderer.domElement);camera.position.set(4.5,3.2,7);controls.target.set(0,.6,0);controls.maxPolarAngle=Math.PI*.49;controls.update();
+scene.add(new THREE.HemisphereLight(0xffffff,0x9aa4a8,3));
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:0xc9d6c2}));ground.rotation.x=-Math.PI/2;ground.position.y=-.002;scene.add(ground,new THREE.GridHelper(80,80,0x9db08f,0xb7c6ab));
+const marker=new THREE.Mesh(new THREE.RingGeometry(.28,.36,32),new THREE.MeshBasicMaterial({color:0x22313a,transparent:true,opacity:.6}));marker.rotation.x=-Math.PI/2;marker.visible=false;scene.add(marker);
+const status=document.querySelector('#status'),assets={},placed=[];let chosen=null;
+const flat=root=>root.traverse(o=>{if(!o.isMesh)return;const list=Array.isArray(o.material)?o.material:[o.material],made=list.map(m=>new THREE.MeshBasicMaterial({map:m.map,color:m.map?0xffffff:m.color,side:THREE.DoubleSide,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest}));o.material=Array.isArray(o.material)?made:made[0];o.frustumCulled=false;});
+// a copy of a figure with bones: each copy needs bones of its own, bound to its own meshes
+function copyRigged(source){const lookup=new Map(),copy=source.clone();(function pair(a,b){lookup.set(a,b);for(let i=0;i<a.children.length;i++)pair(a.children[i],b.children[i]);})(source,copy);
+ copy.traverse(o=>{if(!o.isSkinnedMesh)return;const from=[...lookup].find(([a,b])=>b===o)[0];o.skeleton=new THREE.Skeleton(from.skeleton.bones.map(b=>lookup.get(b)),from.skeleton.boneInverses);o.bind(o.skeleton,from.bindMatrix);});return copy;}
+function choose(key){chosen=key;for(const b of document.querySelectorAll('#palette button'))b.classList.toggle('on',b.dataset.k===key);}
+function put(key,x,z){const [id,how]=key.split('|'),a=assets[id],holder=new THREE.Group();holder.position.set(x,0,z);scene.add(holder);const p={id,how:how||null,x:+x.toFixed(2),z:+z.toFixed(2),holder,t:Math.random()*10};
+ if(a.kind==='item'){holder.add(a.scene.clone());}
+ else{const body=copyRigged(a.scene);body.scale.setScalar(a.info.scale);holder.add(body);p.mixer=new THREE.AnimationMixer(body);const m=a.info.moves[how],c=a.info.clips[m.move];p.clip=c;p.mixer.clipAction(THREE.AnimationClip.findByName(a.animations,c.clip)).play();p.axis=Math.random()*Math.PI;}
+ placed.push(p);count();}
+function count(){status.textContent=`置いた数 / placed: ${placed.length}`+(Object.values(assets).some(a=>a.missing)?'\n△ 読み込めない物があります / some assets did not load':'');status.dataset.count=placed.length;}
+async function boot(){const list=await(await fetch('playground.json')).json(),palette=document.querySelector('#palette');
+ for(const entry of list.assets){const info=await(await fetch(entry.json)).json(),id=info.name;try{const gltf=await new GLTFLoader().loadAsync(entry.glb);flat(gltf.scene);assets[id]={kind:info.schema.includes('enemy')?'enemy':'item',info,scene:gltf.scene,animations:gltf.animations};}catch(e){assets[id]={missing:true};console.error(e);continue;}
+  const a=assets[id];if(a.kind==='item'){const b=document.createElement('button');b.dataset.k=id;b.textContent=`${id}`+(info.effect&&info.effect!=='none'?`（${info.effect} +${info.value}）`:'');b.onclick=()=>choose(id);palette.append(b);}
+  else for(const how of Object.keys(info.moves)){if(!THREE.AnimationClip.findByName(a.animations,info.clips[info.moves[how].move].clip))continue;const b=document.createElement('button');b.dataset.k=id+'|'+how;b.textContent=`${id}: ${MOVE[how][0]} ${MOVE[how][1]}`;b.onclick=()=>choose(id+'|'+how);palette.append(b);}
+  status.textContent=`読み込み中… ${Object.keys(assets).length}/${list.assets.length}`;}
+ const first=document.querySelector('#palette button');if(first)choose(first.dataset.k);for(const s of list.start||[])if(assets[s.key.split('|')[0]]&&!assets[s.key.split('|')[0]].missing)put(s.key,s.x,s.z);count();status.dataset.ready='true';}
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),hit=new THREE.Vector3();let downAt=null;
+function ground_at(e){mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,camera);return ray.ray.intersectPlane(plane,hit);}
+renderer.domElement.addEventListener('pointermove',e=>{const p=ground_at(e);marker.visible=!!p&&!!chosen;if(p){marker.position.set(p.x,.01,p.z);document.querySelector('#hx').textContent=p.x.toFixed(1);document.querySelector('#hz').textContent=p.z.toFixed(1);}});
+renderer.domElement.addEventListener('pointerdown',e=>{downAt=e.button===0?[e.clientX,e.clientY]:null;});
+renderer.domElement.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>5||!chosen)return;const p=ground_at(e);if(p&&Math.abs(p.x)<40&&Math.abs(p.z)<40)put(chosen,p.x,p.z);});   // a click, not the end of a drag
+document.querySelector('#undo').onclick=()=>{const p=placed.pop();if(p)scene.remove(p.holder);count();};document.querySelector('#clear').onclick=()=>{for(const p of placed.splice(0))scene.remove(p.holder);count();};
+document.querySelector('#save').onclick=()=>{const data={schema:'image2item-layout-v0',items:placed.filter(p=>!p.how).map(p=>({name:p.id,x:p.x,z:p.z})),enemies:placed.filter(p=>p.how).map(p=>({name:p.id,move:p.how,x:p.x,z:p.z}))},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='layout.json';a.click();};
+function tick(dt,now){
+ for(const p of placed){p.t+=dt;const a=assets[p.id];
+  if(!p.how){const h=a.info.size.height;p.holder.children[0].position.y=h*.5+Math.sin(p.t*2.2)*h*.12;p.holder.rotation.y=p.t*1.4;continue;}
+  p.mixer.update(dt);const reach=3,speed=Math.max(.3,p.clip.speed||.5),along=Math.sin(p.t*speed/reach)*reach,dir=Math.cos(p.t*speed/reach)>=0?1:-1,body=p.holder.children[0];
+  body.position.set(Math.sin(p.axis)*along,p.how==='flyer'?a.info.height*1.5+Math.sin(p.t*1.3)*a.info.height*.15:0,Math.cos(p.axis)*along);body.rotation.y=p.axis+(dir>0?0:Math.PI);}
+ controls.update();renderer.render(scene,camera);}
+let last=performance.now();globalThis.playground={tick,camera,controls,placed};   /* ?film: nothing moves by itself, so that a film can be taken frame by frame */
+if(!location.search.includes('film'))renderer.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;tick(dt,now);});
+boot().catch(e=>{status.textContent='止まりました / stopped: '+e.message;status.dataset.error=e.message;console.error(e);});
+function fit(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}addEventListener('resize',fit);
+</script></html>
