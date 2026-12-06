@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
-  <img alt="Runs on Google Colab, L4 GPU" src="https://img.shields.io/badge/Google%20Colab-L4%20GPU-f9ab00?logo=googlecolab&logoColor=white">
+  <img alt="Google Colab T4 and L4" src="https://img.shields.io/badge/Google%20Colab-T4%20%2F%20L4-f9ab00?logo=googlecolab&logoColor=white">
   <img alt="No modelling or rigging by hand" src="https://img.shields.io/badge/modelling%20by%20hand-none-blue">
   <img alt="Viewer: three.js r180" src="https://img.shields.io/badge/three.js-r180-black">
   <img alt="Sample pictures drawn by Claude Fable 5.2" src="https://img.shields.io/badge/sample%20pictures-Claude%20Fable%205.2-d97757">
@@ -28,6 +28,31 @@
 <p align="center"><img src="docs/media/playground.webp" width="100%" alt="On a plain ground a cucumber soldier walks, a crow in a red scarf flaps as it hops and another flies overhead, while a fish biscuit and a feast tin float and turn"></p>
 
 <p align="center"><sub>Everything moving here came from the four drawings in the title picture. The shapes, colours, bones and motions are exactly what the programs in this repository produced on Google Colab — <a href="docs/runs/README.md">the run records</a> hold the logs and SHA-256 of every file. The drawings were made by Claude Fable 5.2 (an AI by Anthropic) as SVG code, at the author's direction. Video: <a href="docs/media/playground.mp4">playground.mp4</a>.</sub></p>
+
+## Try it on a free Colab T4
+
+[![Open notebook 03 (T4) in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ntakafumi/ImageToItem/blob/main/03_ImageToItem_Colab_T4.ipynb)
+
+Notebook 03 uses TripoSR to build a textured mesh from one image.
+It exports a game item, a walking enemy with automatic TokenRig bones, or a winged enemy.
+Run the cells from the top on **Runtime → Change runtime type → T4 GPU**.
+Select a bundled picture and leave `MODE=auto`, or choose `SAMPLE=upload` and select the output mode explicitly.
+Free T4 availability depends on Colab capacity and usage limits.
+
+| Sample | Output mode | Verified T4 output |
+| --- | --- | --- |
+| `item-fish-biscuit` | `item` | Textured GLB and item JSON |
+| `item-feast-tin` | `item` | Textured GLB and item JSON |
+| `enemy-crow` | `winged_enemy` | Skinned GLB with four clips and enemy JSON |
+| `enemy-cucumber` | `walking_enemy` | Skinned GLB with six clips, including walking, and enemy JSON. Direction check passed. Mesh-deformation warnings remain. |
+
+Use the **3D preview** to inspect the model and its clips before the download cell.
+The game ZIP contains the GLB, game metadata and run report. HakoniwaGame uses the GLB and metadata as stage assets.
+Download the GLB alone to try an animated enemy through HakoniwaCity's **Character GLB** control.
+
+See [T4 run records](docs/runs/t4/README.md) for timings, SHA-256 and validation details.
+CPU image generation and the `detail` profile have yet to be verified.
+The examples in the gallery below use the L4 Pixal3D workflow.
 
 ## One drawing in. A game piece out.
 
@@ -69,7 +94,7 @@ One picture went in on the left. What came out is on the right, seen from the fr
 
 The side a picture does not show is a guess: the back takes a blurred version of the front's colours. See [what is still rough](#what-it-does-not-do-yet-and-what-is-still-rough).
 
-## Try it with the sample pictures
+## Try the L4 Pixal3D notebooks
 
 1. Download this repository (**Code → Download ZIP**) and unpack it. **Rename the folder that comes out (`ImageToItem-main`) to `Image2Item`** and put it on Google Drive. The place the notebooks expect is `My Drive/Colab Notebooks/GameCreation/Image2Item` (with another name or place, change `PROJECT_DIR` in the notebook to match).
 2. Open `01_Image_to_Item.ipynb` from Drive in Colab.

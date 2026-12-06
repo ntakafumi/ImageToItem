@@ -1,0 +1,50 @@
+{
+  "example": "item-fish-biscuit",
+  "report": {
+    "sample": "upload",
+    "device": "cuda:0",
+    "gpu": "Tesla T4",
+    "profile": "quick",
+    "mesh_grid": 192,
+    "texture_size": 512,
+    "seconds": 154.26,
+    "vertices": 29347,
+    "faces": 38560,
+    "input_sha256": "a44df9a606c062cf0e8a0644509a4edf297ca796140c99e25f02c74f412f7e4d",
+    "static_glb_bytes": 1314420,
+    "mode": "item",
+    "output_sha256": "305beefa9c445ecb32ad26721f842b00bee434d62e4aa88b60a4e070573979b8",
+    "output_bytes": 1314500
+  },
+  "metadata": {
+    "schema": "hakoniwa-item-v0",
+    "name": "item",
+    "model": "item.glb",
+    "effect": "none",
+    "value": 0.0,
+    "size": {
+      "width": 1.0033,
+      "height": 0.6,
+      "depth": 0.24
+    },
+    "radius": 0.5017,
+    "front": "+Z",
+    "up": "+Y",
+    "origin": "bottom centre",
+    "units": "metres",
+    "scale_applied": 0.904056,
+    "turned_to_front_degrees": null,
+    "sheet_squared_degrees": 1.7,
+    "thin": false,
+    "thickened_by": 2.002,
+    "levelled_degrees": 0.0,
+    "model_sha256": "305beefa9c445ecb32ad26721f842b00bee434d62e4aa88b60a4e070573979b8",
+    "material": null,
+    "source_glb_sha256": "da08e1b20bf0b57b89eed94a82b18abc8a527d58c57f99c8e585ed0d5bd251de",
+    "picture_sha256": "a44df9a606c062cf0e8a0644509a4edf297ca796140c99e25f02c74f412f7e4d"
+  },
+  "glb": {
+    "skins": 0,
+    "animation_clips": []
+  }
+}

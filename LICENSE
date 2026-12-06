@@ -8,6 +8,8 @@ This repository contains components with separate licenses:
 * Original code and documentation: MIT (LICENSES/MIT.txt).
 * tools/animate10.py, which calls the Blender Python API: GPL-3.0-or-later (LICENSES/GPL-3.0-or-later.txt).
 * tools/pixal3d_refine: adapted texture routines retain Apache-2.0 and their notice (LICENSES/AssetFurnace-*).
+* Notebook 03 (T4) adapts TripoSR and SkinTokens. The respective upstream MIT notices are in
+  LICENSES/TripoSR-MIT.txt and LICENSES/SkinTokens-MIT.txt.
 * motions/creature-motion.json: CC BY 4.0 (MOTIONS_LICENSE.md).
 * examples/*.png and examples/source/*.svg (the four sample pictures): CC BY 4.0, to the extent copyright applies,
   "Image2Item sample pictures by Takafumi Nakanishi". Their SVG code was written by Claude Fable 5.2 (an AI by

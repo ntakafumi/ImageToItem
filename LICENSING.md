@@ -3,14 +3,22 @@
 ## This repository
 
 Original code and documentation are MIT-licensed. `tools/animate10.py`, which calls the Blender
-Python API, is GPL-3.0-or-later; Blender (bpy) itself is downloaded when notebook 02 runs and is
+Python API, is GPL-3.0-or-later; Blender (bpy) itself is downloaded for the walking-enemy pipeline and is
 not included here. A GPL-licensed production tool does not by itself make the GLB it writes GPL-licensed.
 Most of `tools/` and `reference/` comes from [Image2Playable](https://github.com/ntakafumi/ImageToPlayable)
 (same author); the changes made for Image2Item are listed in `docs/CHANGES_FROM_IMAGE2PLAYABLE.md`.
 
 ## What the notebooks download
 
-**Picture to shape (both notebooks).** A pinned pixal3d.cpp CUDA build and pinned
+**Picture to shape (notebook 03, T4).** TripoSR code is MIT-licensed by Tripo AI and Stability AI.
+The official [TripoSR model card](https://huggingface.co/stabilityai/TripoSR) lists MIT for the weights.
+The notebook downloads both from upstream. Its compatibility code adapts portions of TripoSR and
+SkinTokens. Their upstream MIT notices are reproduced in `LICENSES/TripoSR-MIT.txt` and
+`LICENSES/SkinTokens-MIT.txt`. For walking enemies, notebook 03 also downloads the existing
+[TokenRig checkpoints](https://huggingface.co/VAST-AI/SkinTokens) (MIT on the model card) and Qwen3 tokenizer configuration. Check each upstream distribution's terms
+and the rights in the input picture and motion before distributing outputs.
+
+**Picture to shape (the two L4 notebooks).** A pinned pixal3d.cpp CUDA build and pinned
 [Pixal3D single-view GGUF weights](https://huggingface.co/raven38/pixal3d-sv-q8_0-v1/tree/46d399ac986f45a0d7f5b1ca5058614d8729a131).
 The Pixal3D and runtime notices are retained in `LICENSES/Pixal3D`. DINOv3 has its own license with
 use restrictions, redistribution conditions and research attribution requirements. The NAF component

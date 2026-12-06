@@ -1,0 +1,228 @@
+{
+  "example": "enemy-cucumber",
+  "report": {
+    "sample": "upload",
+    "device": "cuda:0",
+    "gpu": "Tesla T4",
+    "profile": "quick",
+    "mesh_grid": 192,
+    "texture_size": 512,
+    "seconds": 147.49,
+    "vertices": 30934,
+    "faces": 40824,
+    "input_sha256": "5b6505b15d20695bc8732ac59491f6b8860ae7cbbfe7d83bb941ceff6048e7fc",
+    "static_glb_bytes": 1361424,
+    "rig_seconds": 82.94,
+    "rig_joint_count": 22,
+    "transfer_seconds": 229.23,
+    "walk_validation": {
+      "direction_gate_passed": true,
+      "source_sha256": "504f38e298234e064bd74df782d50ee9fa500319af1631230812b92cb12984ef",
+      "output_sha256": "9a7e37c4235b4092887a9560ed921e89d9cb74567dddb7b06873c311af02cb26",
+      "texture_bytes_identical": true,
+      "global_amplitude": 1.0,
+      "clips": [
+        {
+          "name": "Idle_preview",
+          "max_edge_over_height": 0.06714555132960173,
+          "edge_ratio_p99": 1.8067473265751879,
+          "max_edge_ratio": 136.77464049429483,
+          "fraction_edges_over_2": 0.00764649658113374,
+          "min_y": 0.0,
+          "sole_peak": 1.490756688198036e-07,
+          "hand_forward_span": {
+            "left": 0.0006197676856706247,
+            "right": 0.0006198194737147694
+          },
+          "foot_vertical_span_relative_hip": {
+            "left": 1.1440713237886868e-07,
+            "right": 1.2226275175608592e-07
+          }
+        },
+        {
+          "name": "Walk_preview",
+          "max_edge_over_height": 0.06898647926436483,
+          "edge_ratio_p99": 1.92394641809377,
+          "max_edge_ratio": 202.08425761868986,
+          "fraction_edges_over_2": 0.00905979135521081,
+          "min_y": 0.0,
+          "sole_peak": 0.06159705293961326,
+          "hand_forward_span": {
+            "left": 0.16846836256794256,
+            "right": 0.1685288192488685
+          },
+          "foot_vertical_span_relative_hip": {
+            "left": 0.11432095024574607,
+            "right": 0.11513369740614354
+          }
+        },
+        {
+          "name": "Hop_preview",
+          "max_edge_over_height": 0.06714554663805589,
+          "edge_ratio_p99": 1.9760237474176594,
+          "max_edge_ratio": 136.99371343051482,
+          "fraction_edges_over_2": 0.009656152733867608,
+          "min_y": 0.0,
+          "sole_peak": 0.5988581132396492,
+          "hand_forward_span": {
+            "left": 1.846322757181884e-07,
+            "right": 1.3748178109840303e-07
+          },
+          "foot_vertical_span_relative_hip": {
+            "left": 0.03284005394669215,
+            "right": 0.03292292555582277
+          }
+        },
+        {
+          "name": "Flap_preview",
+          "max_edge_over_height": 0.1047212273040728,
+          "edge_ratio_p99": 2.8352312070704655,
+          "max_edge_ratio": 185.4533642557802,
+          "fraction_edges_over_2": 0.01914074945469696,
+          "min_y": 0.0,
+          "sole_peak": 1.490756688198036e-07,
+          "hand_forward_span": {
+            "left": 1.2704683795966565e-07,
+            "right": 1.4783179928378604e-07
+          },
+          "foot_vertical_span_relative_hip": {
+            "left": 1.1440713237886868e-07,
+            "right": 1.2226275175608592e-07
+          }
+        },
+        {
+          "name": "HopFlap_preview",
+          "max_edge_over_height": 0.10465388683951553,
+          "edge_ratio_p99": 2.7515682220936237,
+          "max_edge_ratio": 177.28464842776623,
+          "fraction_edges_over_2": 0.01847903340440654,
+          "min_y": 0.0,
+          "sole_peak": 0.5988581132396492,
+          "hand_forward_span": {
+            "left": 8.651868854160638e-08,
+            "right": 8.412365837609515e-08
+          },
+          "foot_vertical_span_relative_hip": {
+            "left": 0.03284005394669215,
+            "right": 0.03292292555582277
+          }
+        },
+        {
+          "name": "Fly_preview",
+          "max_edge_over_height": 0.1105232671283854,
+          "edge_ratio_p99": 2.9151761447115656,
+          "max_edge_ratio": 232.71606479421573,
+          "fraction_edges_over_2": 0.019859650842666797,
+          "min_y": 0.0,
+          "sole_peak": 0.10409091690077318,
+          "hand_forward_span": {
+            "left": 1.4761294313270223e-07,
+            "right": 1.143250823176789e-07
+          },
+          "foot_vertical_span_relative_hip": {
+            "left": 9.826482455510543e-08,
+            "right": 7.126059792250672e-08
+          }
+        }
+      ],
+      "numeric_gate_passed": false,
+      "scope": "Finite poses, 30fps mesh edge strain, floor, joint excursions; no universal collision or visual guarantee"
+    },
+    "validation_status": "complete_with_warnings",
+    "clips": [
+      "Idle_preview",
+      "Walk_preview",
+      "Hop_preview",
+      "Flap_preview",
+      "HopFlap_preview",
+      "Fly_preview"
+    ],
+    "mode": "walking_enemy",
+    "output_sha256": "9a7e37c4235b4092887a9560ed921e89d9cb74567dddb7b06873c311af02cb26",
+    "output_bytes": 15864016
+  },
+  "metadata": {
+    "schema": "hakoniwa-enemy-v0",
+    "name": "walking-enemy",
+    "model": "walking-enemy.glb",
+    "units": "model units; multiply by scale for metres",
+    "model_height": 2.2,
+    "height": 1.0,
+    "scale": 0.454546,
+    "front": "+Z",
+    "up": "+Y",
+    "origin": "between the feet, on the ground",
+    "clips": {
+      "idle": {
+        "clip": "Idle_preview",
+        "seconds": 3.042,
+        "loop": true,
+        "speed": 0.0,
+        "rise": 0.0
+      },
+      "walk": {
+        "clip": "Walk_preview",
+        "seconds": 1.042,
+        "loop": true,
+        "speed": 0.364,
+        "rise": 0.03
+      },
+      "hop": {
+        "clip": "Hop_preview",
+        "seconds": 1.375,
+        "loop": true,
+        "speed": 0.455,
+        "rise": 0.266
+      },
+      "flap": {
+        "clip": "Flap_preview",
+        "seconds": 3.042,
+        "loop": true,
+        "speed": 0.0,
+        "rise": 0.0
+      },
+      "hopflap": {
+        "clip": "HopFlap_preview",
+        "seconds": 1.375,
+        "loop": true,
+        "speed": 0.455,
+        "rise": 0.266
+      },
+      "fly": {
+        "clip": "Fly_preview",
+        "seconds": 3.042,
+        "loop": true,
+        "speed": 0.727,
+        "rise": 0.047
+      }
+    },
+    "moves": {
+      "walker": {
+        "stand": "idle",
+        "move": "walk"
+      }
+    },
+    "material": null,
+    "status": "complete_with_warnings",
+    "validation": {
+      "direction_gate_passed": true,
+      "numeric_gate_passed": false
+    },
+    "motion_reference_sha256": "c721b6d7727f3d38e852165998a2bb908bbd58bef7d0522f9d314b346c5c3b1c",
+    "motion_license": "CC-BY-4.0",
+    "motion_attribution": "Shiitakemu game-motion reference by Takafumi Nakanishi",
+    "model_sha256": "9a7e37c4235b4092887a9560ed921e89d9cb74567dddb7b06873c311af02cb26",
+    "picture_sha256": "5b6505b15d20695bc8732ac59491f6b8860ae7cbbfe7d83bb941ceff6048e7fc"
+  },
+  "glb": {
+    "skins": 1,
+    "animation_clips": [
+      "Idle_preview",
+      "Walk_preview",
+      "Hop_preview",
+      "Flap_preview",
+      "HopFlap_preview",
+      "Fly_preview"
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "example": "enemy-crow",
+  "report": {
+    "sample": "upload",
+    "device": "cuda:0",
+    "gpu": "Tesla T4",
+    "profile": "quick",
+    "mesh_grid": 192,
+    "texture_size": 512,
+    "seconds": 135.28,
+    "vertices": 32637,
+    "faces": 43868,
+    "input_sha256": "feb37edb3e3ede7f3cafda3a6236d260a1dca182d3b13b27c26a1796e50b3f67",
+    "static_glb_bytes": 1427540,
+    "mode": "winged_enemy",
+    "output_sha256": "b84ebeefa42c5017aed4a285f2e5dfd39bf94e0b10342dba193b08fb8283efec",
+    "output_bytes": 2112404
+  },
+  "metadata": {
+    "schema": "hakoniwa-enemy-v0",
+    "name": "winged-enemy",
+    "model": "winged-enemy.glb",
+    "units": "model units; multiply by scale for metres",
+    "model_height": 0.9888,
+    "height": 1.0,
+    "scale": 1.011277,
+    "front": "+Z",
+    "up": "+Y",
+    "origin": "between the feet, on the ground",
+    "clips": {
+      "idle": {
+        "clip": "Idle_preview",
+        "seconds": 3.042,
+        "loop": true,
+        "speed": 0.0,
+        "rise": 0.0
+      },
+      "flap": {
+        "clip": "Flap_preview",
+        "seconds": 3.042,
+        "loop": true,
+        "speed": 0.0,
+        "rise": 0.0
+      },
+      "hopflap": {
+        "clip": "HopFlap_preview",
+        "seconds": 1.375,
+        "loop": true,
+        "speed": 0.455,
+        "rise": 0.266
+      },
+      "fly": {
+        "clip": "Fly_preview",
+        "seconds": 3.042,
+        "loop": true,
+        "speed": 0.727,
+        "rise": 0.047
+      }
+    },
+    "moves": {
+      "flapper": {
+        "stand": "flap",
+        "move": "hopflap",
+        "note": "the rise of the hop is in the clip"
+      },
+      "flyer": {
+        "stand": "flap",
+        "move": "fly",
+        "note": "the clip keeps the body at the origin: the game sets the height it flies at"
+      }
+    },
+    "material": null,
+    "status": "complete",
+    "validation": {
+      "direction_gate_passed": null,
+      "numeric_gate_passed": null
+    },
+    "motion_reference_sha256": "c721b6d7727f3d38e852165998a2bb908bbd58bef7d0522f9d314b346c5c3b1c",
+    "motion_license": "CC-BY-4.0",
+    "motion_attribution": "Shiitakemu game-motion reference by Takafumi Nakanishi",
+    "model_sha256": "b84ebeefa42c5017aed4a285f2e5dfd39bf94e0b10342dba193b08fb8283efec",
+    "picture_sha256": "feb37edb3e3ede7f3cafda3a6236d260a1dca182d3b13b27c26a1796e50b3f67"
+  },
+  "glb": {
+    "skins": 1,
+    "animation_clips": [
+      "Idle_preview",
+      "Flap_preview",
+      "HopFlap_preview",
+      "Fly_preview"
+    ]
+  }
+}

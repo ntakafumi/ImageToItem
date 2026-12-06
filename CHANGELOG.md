@@ -1,5 +1,10 @@
 # Changes
 
+## Notebook 03 for Colab T4
+
+- Adds one-image item, walking-enemy and winged-enemy export with TripoSR, a 3D preview and GLB/JSON downloads.
+- Records four Tesla T4 runs, including the walking enemy’s remaining deformation warnings.
+
 ## 0.1.1 — 2026-12-06
 
 - **`MATERIAL`** (both notebooks): `matte` (default), `glossy`, `metal`, `as-generated`. Pixal3D's guess of how metallic and shiny the surface is often comes out wrong for a drawing (the sample cucumber soldier and crow were metal all over, and looked black in a game). The chosen material rewrites those two values; shape, colours, bones and motions are untouched. `as-generated` gives the same files as 0.1.0.
@@ -16,6 +21,11 @@ First release.
 ---
 
 # 変更点
+
+## ノートブック03のColab T4版
+
+- TripoSRを使うノートブックを追加しました。絵1枚からアイテム、歩く敵、翼のある敵を生成し、3Dプレビューの後でGLBとJSONを保存できます。
+- Tesla T4での4件の実行記録を追加しました。歩く敵の変形検査に残った警告も記載しています。
 
 ## 0.1.1 — 2026-12-06
 

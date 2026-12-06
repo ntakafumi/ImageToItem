@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>絵を 1 枚描く。それが、ゲームに置けるアイテムと、歩く・跳ねる・飛ぶ敵キャラになります。</b><br>
-  Google Colab のノートブック 2 冊が、1 枚の絵を、大きさと向きのそろった 3D モデルにします。<br>
+  Google Colab のノートブックが、1 枚の絵を、大きさと向きのそろった 3D モデルにします。<br>
   敵キャラには骨と動きまで入ります。手でのモデリングも、骨入れも、アニメーション付けも要りません。
 </p>
 
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
-  <img alt="Runs on Google Colab, L4 GPU" src="https://img.shields.io/badge/Google%20Colab-L4%20GPU-f9ab00?logo=googlecolab&logoColor=white">
+  <img alt="Google Colab T4 and L4" src="https://img.shields.io/badge/Google%20Colab-T4%20%2F%20L4-f9ab00?logo=googlecolab&logoColor=white">
   <img alt="No modelling or rigging by hand" src="https://img.shields.io/badge/modelling%20by%20hand-none-blue">
   <img alt="Viewer: three.js r180" src="https://img.shields.io/badge/three.js-r180-black">
   <img alt="Sample pictures drawn by Claude Fable 5.2" src="https://img.shields.io/badge/sample%20pictures-Claude%20Fable%205.2-d97757">
@@ -28,6 +28,32 @@
 <p align="center"><img src="docs/media/playground.webp" width="100%" alt="地面の上で、きゅうり兵が歩き、赤いスカーフのカラスが羽ばたいて跳ね、もう 1 羽が上を飛び、おさかなビスケットとごちそう缶が浮いて回っている"></p>
 
 <p align="center"><sub>ここで動いている物は全部、タイトル画像の 4 枚の絵から出てきました。形・色・骨・動きは、このリポジトリのプログラムが Google Colab で作ったそのままです（全工程のログと各ファイルの SHA-256 は<a href="docs/runs/README.ja.md">実行の記録</a>に）。絵は、作者の指示で Claude Fable 5.2（Anthropic の AI）が SVG のコードとして描きました。動画: <a href="docs/media/playground.mp4">playground.mp4</a></sub></p>
+
+## 無料ColabのT4で試す
+
+[![ノートブック03（T4版）をColabで開く](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ntakafumi/ImageToItem/blob/main/03_ImageToItem_Colab_T4.ipynb)
+
+ノートブック03はTripoSRで絵1枚からテクスチャ付きの3D形状を作ります。
+アイテム、TokenRigで骨を入れた歩く敵、翼のある敵を、1本のノートブックで生成できます。
+Colabで **ランタイム → ランタイムのタイプを変更 → T4 GPU** を選び、上からセルを実行します。
+同梱画像は `MODE=auto` で試せます。
+手元の画像を使う場合は `SAMPLE=upload` と出力モードを選びます。
+無料枠のT4は、利用状況と空き容量に応じて割り当てられます。
+
+| 同梱画像 | 出力モード | T4で確認した結果 |
+| --- | --- | --- |
+| おさかなビスケット | `item` | テクスチャ付きGLBとアイテム用JSON |
+| ごちそう缶 | `item` | テクスチャ付きGLBとアイテム用JSON |
+| カラス | `winged_enemy` | 骨と4種類の動きが入ったGLBと敵用JSON |
+| きゅうり兵 | `walking_enemy` | 歩行を含む6種類の動きが入ったGLBと敵用JSON。方向検査には合格し、メッシュ変形の警告が残りました。 |
+
+ダウンロードの前に、**3Dプレビュー**で形や動きを確認できます。
+ZIPのGLBと設定JSONは、HakoniwaGameのステージに組み込む素材です。
+HakoniwaCityで敵のモデルを操作キャラとして試す場合は、GLB単体を保存し、`Character GLB` に渡します。
+
+時間、SHA-256、検査結果は[T4検証記録](docs/runs/t4/README.md)に掲載しています。
+CPUでの画像生成と高精細設定 `detail` の完走は未確認です。
+以下のギャラリーは、L4版のPixal3Dを用いた出力です。
 
 ## 絵を 1 枚入れると、ゲームの部品が出てくる
 
@@ -69,7 +95,7 @@
 
 絵に見えていない側は当て推量です（裏は、表の色をぼかした色になります）。[残っている粗](#まだできないこと残っている粗)をご覧ください。
 
-## まず同梱の絵で試す
+## L4のPixal3D版を試す
 
 1. このリポジトリを **Code → Download ZIP** で取って展開します。できたフォルダー（`ImageToItem-main`）の**名前を `Image2Item` に変えて**、フォルダーごと Google Drive に置きます。既定の場所は `マイドライブ/Colab Notebooks/GameCreation/Image2Item` です（別の名前・別の場所にした時は、ノートブックの `PROJECT_DIR` をその場所に書き換えます）。
 2. Drive の中の `01_Image_to_Item.ipynb` を Colab で開きます。

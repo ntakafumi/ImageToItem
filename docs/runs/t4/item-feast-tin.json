@@ -1,0 +1,50 @@
+{
+  "example": "item-feast-tin",
+  "report": {
+    "sample": "upload",
+    "device": "cuda:0",
+    "gpu": "Tesla T4",
+    "profile": "quick",
+    "mesh_grid": 192,
+    "texture_size": 512,
+    "seconds": 203.85,
+    "vertices": 71012,
+    "faces": 94888,
+    "input_sha256": "b38611b60c2fa3a84a2d7d0214512b252753db4a3f2574a6f1bed839757cd14b",
+    "static_glb_bytes": 2849564,
+    "mode": "item",
+    "output_sha256": "3250340713b064b934b31429d645877fa44da65e71a547ef9a988a1757869210",
+    "output_bytes": 2849644
+  },
+  "metadata": {
+    "schema": "hakoniwa-item-v0",
+    "name": "item",
+    "model": "item.glb",
+    "effect": "none",
+    "value": 0.0,
+    "size": {
+      "width": 0.6215,
+      "height": 0.6,
+      "depth": 0.6186
+    },
+    "radius": 0.3107,
+    "front": "+Z",
+    "up": "+Y",
+    "origin": "bottom centre",
+    "units": "metres",
+    "scale_applied": 0.66877,
+    "turned_to_front_degrees": null,
+    "sheet_squared_degrees": null,
+    "thin": false,
+    "thickened_by": 1.0,
+    "levelled_degrees": 0.0,
+    "model_sha256": "3250340713b064b934b31429d645877fa44da65e71a547ef9a988a1757869210",
+    "material": null,
+    "source_glb_sha256": "9ab5639bd157bf305688e59e262262a6f36cf7a3ccc60aa5d41a1fff7a09c86e",
+    "picture_sha256": "b38611b60c2fa3a84a2d7d0214512b252753db4a3f2574a6f1bed839757cd14b"
+  },
+  "glb": {
+    "skins": 0,
+    "animation_clips": []
+  }
+}

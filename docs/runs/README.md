@@ -1,5 +1,7 @@
 # Run records — the samples were made by the programs
 
+[Tesla T4 run records](t4/README.md)
+
 [日本語](README.ja.md)
 
 This folder is the record that lets anyone check, afterwards, that the samples shown in the `README` (the cucumber soldier, the crow, the fish biscuit, the feast tin) **came out of the programs in this repository**. None of the shapes, colours, bones or motions is a file written or touched up by hand, by a person or by an AI.
