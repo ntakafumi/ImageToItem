@@ -23,7 +23,7 @@ def camera_yaw(views):
     return float(np.arctan2(-glb[0], glb[2]))
 
 
-def finish(source, out, height=0.6, name='item', effect='none', value=0, from_pixal3d=True, picture=None, views=None, thicken='auto', level='auto'):
+def finish(source, out, height=0.6, name='item', effect='none', value=0, from_pixal3d=True, picture=None, views=None, thicken='auto', level='auto', material=None):
     source, out = Path(source), Path(out)
     if not 0.05 <= float(height) <= 20:
         raise ValueError('高さは 0.05〜20 m で指定してください。 / Height must be 0.05 to 20 m.')
@@ -159,6 +159,7 @@ def finish(source, out, height=0.6, name='item', effect='none', value=0, from_pi
                 size=dict(width=round(float(size[0]), 4), height=round(float(size[1]), 4), depth=round(float(size[2]), 4)),
                 radius=round(float(max(size[0], size[2]) / 2), 4), front='+Z', up='+Y', origin='bottom centre', units='metres',
                 scale_applied=round(scale, 6), turned_to_front_degrees=None if yaw is None else round(float(np.degrees(yaw)), 1), sheet_squared_degrees=None if squared is None else round(float(np.degrees(squared)), 1), thin=thin, thickened_by=round(factor, 3), levelled_degrees=round(levelled, 1), model_sha256=hashlib.sha256(model.read_bytes()).hexdigest(),
+                material=material,
                 source_glb_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                 picture_sha256=hashlib.sha256(Path(picture).read_bytes()).hexdigest() if picture and Path(picture).is_file() else None)
     (out / (slug + '.json')).write_text(json.dumps(info, ensure_ascii=False, indent=2))

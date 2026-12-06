@@ -4,7 +4,7 @@
 <div id="panel"><b>置いて、動かして見る / Put down and watch</b><div id="status">読み込み中… / loading…</div>
 <h4>1. 置く物を選ぶ / choose what to put down</h4><div id="palette"></div>
 <h4>2. 地面をクリックして置く / click the ground</h4>
-<button id="undo">最後の 1 つを消す / remove the last</button><button id="clear">全部消す / remove all</button><button id="save">配置を保存 / save the layout</button>
+<button id="undo">最後の 1 つを消す / remove the last</button><button id="clear">全部消す / remove all</button><button id="save">配置を保存 / save the layout</button><button id="material">材質を見る / show material</button>
 <small>ドラッグ: 回す ／ ホイール: 寄る・引く ／ 右ドラッグ: 横へ動かす。<br>アイテムは浮いて回ります。敵は置いた所を中心に行き来します（歩く・跳ねる・飛ぶ）。<br>Drag: turn. Wheel: zoom. Right-drag: pan. Items float and spin. Enemies go to and fro about where they were put (walk, hop, fly).</small></div>
 <div id="hud">x <span id="hx">–</span>　z <span id="hz">–</span></div>
 <script type="module">
@@ -13,12 +13,18 @@ const MOVE={walker:['歩く敵','walker'],hopper:['跳ねる敵','hopper'],flapp
 const scene=new THREE.Scene();scene.background=new THREE.Color('#dfeaf2');scene.fog=new THREE.Fog('#dfeaf2',40,90);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.05,300),controls=new OrbitControls(camera,renderer.domElement);camera.position.set(4.5,3.2,7);controls.target.set(0,.6,0);controls.maxPolarAngle=Math.PI*.49;controls.update();
-scene.add(new THREE.HemisphereLight(0xffffff,0x9aa4a8,3));
+const HEMI=3,hemi=new THREE.HemisphereLight(0xffffff,0x9aa4a8,HEMI);scene.add(hemi);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:0xc9d6c2}));ground.rotation.x=-Math.PI/2;ground.position.y=-.002;scene.add(ground,new THREE.GridHelper(80,80,0x9db08f,0xb7c6ab));
 const marker=new THREE.Mesh(new THREE.RingGeometry(.28,.36,32),new THREE.MeshBasicMaterial({color:0x22313a,transparent:true,opacity:.6}));marker.rotation.x=-Math.PI/2;marker.visible=false;scene.add(marker);
 const status=document.querySelector('#status'),assets={},placed=[];let chosen=null;
-const flat=root=>root.traverse(o=>{if(!o.isMesh)return;const list=Array.isArray(o.material)?o.material:[o.material],made=list.map(m=>new THREE.MeshBasicMaterial({map:m.map,color:m.map?0xffffff:m.color,side:THREE.DoubleSide,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest}));o.material=Array.isArray(o.material)?made:made[0];o.frustumCulled=false;});
+const flat=paint;
 // a copy of a figure with bones: each copy needs bones of its own, bound to its own meshes
+/* "Show the material": the real surface (matte, glossy, metal) under light with a sky to reflect, instead of the colours as painted */
+const REAL=new Map(),FLAT=new Map();let lit=false,sky=null;const key=new THREE.DirectionalLight(0xffffff,0);key.position.set(2.5,5,3.5);scene.add(key);
+function softSky(){const g=new THREE.SphereGeometry(20,48,24),p=g.attributes.position,c=[],top=new THREE.Color('#ffffff'),mid=new THREE.Color('#cfe2ee'),low=new THREE.Color('#8f968a'),k=new THREE.Color();for(let i=0;i<p.count;i++){const y=p.getY(i)/20;if(y>0)k.copy(mid).lerp(top,y**.6);else k.copy(mid).lerp(low,Math.min(1,-y*6));c.push(k.r,k.g,k.b);}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));const s=new THREE.Scene();s.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));const lamp=new THREE.Mesh(new THREE.SphereGeometry(2.4,16,12),new THREE.MeshBasicMaterial({color:new THREE.Color(7,6.6,6)}));lamp.position.set(8,12,9);s.add(lamp);const pm=new THREE.PMREMGenerator(renderer),t=pm.fromScene(s,.02).texture;pm.dispose();return t;}
+function paint(root){root.traverse(o=>{if(!o.isMesh)return;const many=Array.isArray(o.material),made=(many?o.material:[o.material]).map(m=>{const f=new THREE.MeshBasicMaterial({map:m.map,color:m.map?0xffffff:m.color,side:THREE.DoubleSide,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest});REAL.set(f,m);FLAT.set(m,f);return f;});o.material=many?made:made[0];o.frustumCulled=false;});}
+function showMaterial(on){lit=on;if(on&&!sky)sky=softSky();scene.environment=on?sky:null;hemi.intensity=on?0.6:HEMI;key.intensity=on?1.6:0;scene.environmentIntensity=.8;const swap=m=>(on?REAL.get(m):FLAT.get(m))||m;scene.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(swap):swap(o.material);});}
+document.querySelector('#material').onclick=e=>{showMaterial(!lit);e.target.classList.toggle('on',lit);};
 function copyRigged(source){const lookup=new Map(),copy=source.clone();(function pair(a,b){lookup.set(a,b);for(let i=0;i<a.children.length;i++)pair(a.children[i],b.children[i]);})(source,copy);
  copy.traverse(o=>{if(!o.isSkinnedMesh)return;const from=[...lookup].find(([a,b])=>b===o)[0];o.skeleton=new THREE.Skeleton(from.skeleton.bones.map(b=>lookup.get(b)),from.skeleton.boneInverses);o.bind(o.skeleton,from.bindMatrix);});return copy;}
 function choose(key){chosen=key;for(const b of document.querySelectorAll('#palette button'))b.classList.toggle('on',b.dataset.k===key);}

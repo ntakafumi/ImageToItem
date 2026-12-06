@@ -133,8 +133,12 @@ def pixal3d_environment(root, engine, job):
     return python
 
 
-def picture_to_shape(root, engine, python, picture, job, seed=42, fov=20.0, paint_back=True, decim=0, atlas=0):
-    """Picture -> shape with colour (Pixal3D), then the colour of the picture laid back on it. Returns the folder with model.refined.glb."""
+def picture_to_shape(root, engine, python, picture, job, seed=42, fov=20.0, paint_back=True, decim=0, atlas=0, material='matte'):
+    """Picture -> shape with colour (Pixal3D), then the colour of the picture laid back on it, then what it is made of.
+    Returns the folder with model.refined.glb."""
+    from material import CHOICES
+    if material not in CHOICES:
+        raise ValueError('MATERIAL は ' + ' / '.join(CHOICES) + ' から選びます。 / MATERIAL must be one of these.')
     generated, refined = job / 'generated', job / 'refined'
     run_logged([python, root / 'tools/pixal3d_generate.py', '--base', engine, '--image', picture, '--out', generated,
                 '--seed', seed, '--fov', fov, '--decim', int(decim), '--atlas', int(atlas)], job / 'generation.log')
@@ -153,6 +157,7 @@ def picture_to_shape(root, engine, python, picture, job, seed=42, fov=20.0, pain
                    env={'PYTHONPATH': str(root / 'tools'), 'OPENBLAS_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2'})
         (refined / 'model.refined.glb').rename(refined / 'model.front-only.glb')
         painted.rename(refined / 'model.refined.glb')
+    set_material(root, refined, job, material)
     try:
         from IPython.display import Image, display
         for name in ('00_projection.jpg', '01_colour.jpg'):
@@ -161,6 +166,34 @@ def picture_to_shape(root, engine, python, picture, job, seed=42, fov=20.0, pain
     except Exception:
         pass
     return refined
+
+
+def set_material(root, refined, job, material='matte'):
+    """What the shape is made of. The generator's own guess is kept beside it (model.material-as-generated.glb), so that this step can be
+    done again with another choice without making the shape again:  set_material(ROOT, REFINED, JOB, 'glossy')"""
+    import contextlib, io
+    from material import apply, say
+    refined = Path(refined)
+    model, kept = refined / 'model.refined.glb', refined / 'model.material-as-generated.glb'
+    if not kept.is_file():
+        shutil.copy2(model, kept)
+    record = apply(kept, material, model)
+    (refined / 'material.json').write_text(json.dumps(record, ensure_ascii=False, indent=2))
+    text = io.StringIO()
+    with contextlib.redirect_stdout(text):
+        say(record)
+        print('rule:', record['rule'])
+    (Path(job) / 'material.log').write_text(text.getvalue())
+    say(record)
+    return record
+
+
+def material_of(job):
+    """The material record of this job, for the JSON that goes with the GLB (None when the shape was made without this step)."""
+    path = Path(job) / 'refined' / 'material.json'
+    if not path.is_file():
+        return None
+    return {k: v for k, v in json.loads(path.read_text()).items() if k != 'model_sha256'}
 
 
 def serve_web(web):
@@ -199,7 +232,7 @@ def save_item(root, model, info, job, refined=None):
     return destination
 
 
-def enemy_info(root, transfer, name, height, picture=None, moves='all'):
+def enemy_info(root, transfer, name, height, picture=None, moves='all', material=None):
     """enemy.json: what a game needs to know to use the GLB — its clips, how big it is, and how each way of moving is meant."""
     import numpy as np
     import sys
@@ -236,6 +269,7 @@ def enemy_info(root, transfer, name, height, picture=None, moves='all'):
                 model_height=round(tall, 4), height=float(height), scale=round(scale, 6), front='+Z', up='+Y', origin='between the feet, on the ground',
                 clips=clips,
                 moves={m: every[m] for m in wanted},   # how this enemy is meant to move in a game; all six clips are in the GLB whatever is chosen
+                material=material,
                 status=result['status'], validation=dict(direction_gate_passed=result['validation'].get('direction_gate_passed'), numeric_gate_passed=result['validation'].get('numeric_gate_passed')),
                 motion_reference_sha256=result['motion_sha256'], motion_license='CC-BY-4.0', motion_attribution=reference.get('attribution'),
                 model_sha256=hashlib.sha256(model.read_bytes()).hexdigest(),

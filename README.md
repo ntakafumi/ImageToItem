@@ -116,12 +116,40 @@ Each notebook is a column of cells with a few boxes to fill in. These are the on
 | `SEED` | both | A different number gives a different shape from the same picture. The quickest thing to try when a shape comes out wrong. |
 | `DETAIL` | both | `light` (the default): fewer triangles and a smaller colour picture, 15 to 40 MB. `full`: 55 MB and more. |
 | `PAINT_BACK` | both | Paints the back and the sides, which the picture does not show, with the body colours of the front. |
+| `MATERIAL` | both | What it is made of: `matte` (default), `glossy`, `metal`, `as-generated`. See "What it is made of" below. |
 | `HEIGHT_M` | both | How tall it should be in the game, in metres. |
 | `EFFECT`, `VALUE` | 01 | What the item does: `life`, `score`, `time` or `none`, and by how much. Written into the JSON. |
 | `THICKEN` | 01 | Makes a thin shape thicker front to back. `auto` does it only when the shape came out as a sheet. |
 | `LEVEL` | 01 | Sets a leaning shape level. A thing drawn from above comes out leaning toward the viewer; `auto` finds the lean and takes it out. |
 | `BODY` | 02 | `arms and legs` for a two-legged character in an A pose; `wings` for a character with its wings spread. |
 | `MOVES` | 02 | Which ways of moving this enemy has: `walker`, `hopper`, `flapper`, `flyer`, or several. Written into the JSON. |
+
+## What it is made of (`MATERIAL`)
+
+Pixal3D, which makes the shape, also writes a guess of how metallic and how shiny each spot of the surface is. For a drawn character that guess is often wrong: the sample cucumber soldier and crow came out as **metal all over**. A metal gets its colour only from what it reflects, so in a game with nothing bright around it, it looks nearly black.
+
+So the person who drew the picture says what it is made of, and only those two values are rewritten to match. Shape, colours, bones and motions do not change by a single byte.
+
+| `MATERIAL` | Good for | What is rewritten |
+|---|---|---|
+| `matte` (default) | plush, cloth, food, animals | no metal; not too shiny |
+| `glossy` | plastic, candy, rubber, wet things | no metal; smooth and shiny |
+| `metal` | a sword, a tin, a robot, a coin | metal where Pixal3D saw metal; all over if it saw almost none |
+| `as-generated` | to keep it as before | nothing |
+
+![The four samples, from the left: colours only (the view until now), as-generated, matte, glossy, metal. As generated, the cucumber soldier and the crow are dark; matte and glossy are bright](docs/media/material.jpg)
+
+<sub>Taken with "show material" in the viewers that come with this repository. The leftmost column is the usual colours-only view, which does not show the material.</sub>
+
+![In a game town. Left: the output from before MATERIAL existed (the cucumber soldier and the crow are black). Right: matte (the tin is metal)](docs/media/material-town.jpg)
+
+<sub>Placed in a HakoniwaGame town. Left is the earlier output; right is `matte` (the feast tin is `metal`).</sub>
+
+- **Change the material of a finished GLB** (no GPU): `python3 tools/material.py --model name.glb --material glossy`. The `name.json` beside it is rewritten too. With `--measure` it only says what the file holds.
+- **Change it part-way through a notebook**: without making the shape again, run `set_material(ROOT, REFINED, JOB, 'glossy')` and carry on from the next step.
+- **"Show material" in the viewers**: the three viewers normally show the colours only (the game decides its own light). "Show material" adds light and a sky to reflect, and shows the chosen material.
+- **Putting a `metal` piece in a game**: a metal needs something to reflect. When `material.needs_reflections` in the JSON is `true`, give that piece a sky to reflect (HakoniwaGame does).
+- The result prints Pixal3D's guess (the share of the surface that is metal) and what was written. With `as-generated` and more than half the surface metal, it warns that the piece will look black.
 
 ## How a drawing becomes a game piece
 
@@ -130,6 +158,7 @@ Each notebook is a column of cells with a few boxes to fill in. These are the on
 3. **The triangles are turned outward.** A lighter mesh comes out with about a third of its triangles facing inward; they are turned by looking at the shape from 26 directions (`tools/mesh_tidy.py`). Small bits floating apart from the body are removed.
 4. **The picture is laid back on the front.** The colours of the drawing are projected onto the side it shows (`tools/pixal3d_refine`).
 5. **The back and sides are painted.** They take the body colours of the front; places no camera reaches take the colour of the nearest painted spot on the surface (`tools/paint_back.py`).
+   Then **what it is made of is set** (`MATERIAL`): the generator's guess of metal and shine is replaced by matte, glossy or metal (`tools/material.py`).
 6. **An item is finished.** Turned to face +Z, levelled, thickened if it is a sheet, scaled to the height asked for, and set on the ground (`tools/finish_item.py`). The JSON is written beside it.
 7. **An enemy gets bones.** With `BODY = arms and legs`, TokenRig places a skeleton; with `BODY = wings`, the roots of the wings are found from the shape and bones are placed by rule (`tools/wing_rig.py`).
 8. **The motions go in.** The directions of the limbs, frame by frame, are carried over from the motion reference, then the feet, the joints and the clearance from the ground are corrected and checked (`tools/transfer10j.py` and the steps after it).
@@ -147,6 +176,8 @@ Each notebook is a column of cells with a few boxes to fill in. These are the on
 ```
 
 The GLB faces +Z, stands on y = 0 with its middle over the origin, and is in metres: put it down as it is.
+
+The JSON of an item and of an enemy both carry the chosen material: `"material": { "chosen": "matte", "generated": { "metal_share": 1.0, … }, "result": { "metal_share": 0.0, … }, "needs_reflections": false }`. `generated` is Pixal3D's guess, `result` is what was written.
 
 **An enemy**: `name.glb` and `name.json`
 
@@ -192,6 +223,8 @@ The four sample pictures, taken from picture to finished file on a Google Colab 
 | Fish biscuit (life +1) | `examples/item-fish-biscuit.png` | a GLB 0.5 m tall and its JSON | 15 MB, 79,674 faces | 3 min 34 s |
 | Feast tin (life +3) | `examples/item-feast-tin.png` | a GLB 0.6 m tall and its JSON | 30 MB, 224,710 faces | 7 min 19 s |
 
+**Material** (added on 6 December 2026): the four above are the outputs from before `MATERIAL` existed, and the cucumber soldier and the crow were metal all over. The shapes were not made again: the material step alone was run on those same outputs, and the results are the samples now (cucumber soldier, crow and fish biscuit `matte`; feast tin `metal`). That step uses no GPU, so it ran on a CPU, not on Colab. Its records are in the `material/` folder of each sample under [docs/runs/](docs/runs/README.md). For the two items it was also checked that running the step with `as-generated` gives a GLB identical to the original, to the bit.
+
 Apart from these, **once at the start of a session, building the engine that makes the shapes (Pixal3D) takes about 12 minutes** (timed twice, 12 minutes both times). The weights (about 8 GB) are fetched then too.
 
 ![The crow: four frames of the wingbeat above; side, back, bones and flying below](docs/media/crow-clips.jpg)
@@ -215,6 +248,8 @@ Set down plainly. The same things will happen with your pictures.
 9. **With `SEED = 7` a small crumb floated behind the back.** → Small bits floating apart from the body are now removed (one was removed in that Colab run).
 10. **The bones step for arms and legs (TokenRig) did not suit a bird's build** (no bones in the wings; it stopped part-way). → A way to find the roots of the wings from the shape and put bones there (`BODY = wings`).
 
+11. **The cucumber soldier and the crow were black when placed in a game town.** Their GLBs showed that Pixal3D had judged them metal all over (100% of the surface). The viewers of Image2Item show the colours only, so it could not be noticed here. → A setting for the material (`MATERIAL`, default `matte`), and "show material" in the viewers.
+
 ## What it does not do yet, and what is still rough
 
 - No bones for four-legged characters, for wings on the back, or for shapes without limbs.
@@ -228,6 +263,8 @@ Set down plainly. The same things will happen with your pictures.
 
 - **Taken from picture to finished file on Colab (L4)**: all four samples; the records are in [docs/runs/](docs/runs/README.md). They were run from the command line, calling the same functions as the notebooks in the same order. **They have not yet been run as notebooks opened in a browser and executed from the top** (mounting Drive, the file picker, the pages shown inside the notebook).
 - **Checked on a desk machine**: the picture check, the three viewers (item, enemy, put-down-and-watch), the filming.
+- **Checked for the material (`MATERIAL`)**: for the four samples × four materials, that the one metallic-roughness picture is all that changes and nothing else differs by a byte. The item path (material → finish), run with the real programs from the shapes of the published records (`as-generated` gives the same SHA-256 as the published GLB). For the wing bones, that choosing the material before the bones and applying it to the finished GLB afterwards give the same file. How it looks in the viewers and in a HakoniwaGame town.
+- **Not checked for the material**: a notebook with `MATERIAL` run on Colab from picture to finished file. Whether, through the arms-and-legs bones (TokenRig), choosing the material first equals applying it afterwards (the cucumber soldier had it applied afterwards).
 - **Not checked**: pictures other than the four samples. The path from a drawing on paper through an AI redraw (the [prompts](docs/REDRAW_PROMPTS.md) are there but have not been tried widely). GPUs other than Colab's L4.
 
 ## What machine it needs
@@ -255,7 +292,7 @@ If Image2Item is useful to you, a star helps other people find it.
 | Path | Contents |
 |---|---|
 | `01_Image_to_Item.ipynb`, `02_Image_to_Enemy.ipynb` | The two notebooks (`build_notebook.py` writes them) |
-| `tools/` | The steps: picture check, shape, tidy, paint, finish, bones, motions, checks |
+| `tools/` | The steps: picture check, shape, tidy, paint, material, finish, bones, motions, checks |
 | `reference/` | The viewers and the put-down-and-watch page (three.js), and the set-up for the bones step |
 | `motions/` | The motion reference (limb directions only) and where it came from |
 | `examples/` | The four sample pictures, their SVG sources and `SHA256SUMS` |
