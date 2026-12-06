@@ -33,11 +33,12 @@ SHAPE = '''SEED = 42 #@param {type:'integer'}
 FOV_DEGREES = 20.0 #@param {type:'number'}
 PAINT_BACK = True #@param {type:'boolean'}
 DETAIL = 'light' #@param ['light', 'full']
+MATERIAL = 'matte' #@param ['matte', 'glossy', 'metal', 'as-generated']
 
 ENGINE_3D = Path('/content/image2item/pixal3d')
 ENGINE_3D.mkdir(parents=True, exist_ok=True)
 PYTHON_3D = pixal3d_environment(ROOT, ENGINE_3D, JOB)
-REFINED = picture_to_shape(ROOT, ENGINE_3D, PYTHON_3D, PICTURE, JOB, SEED, FOV_DEGREES, PAINT_BACK, *((128, 2048) if DETAIL == 'light' else (0, 0)))
+REFINED = picture_to_shape(ROOT, ENGINE_3D, PYTHON_3D, PICTURE, JOB, SEED, FOV_DEGREES, PAINT_BACK, *((128, 2048) if DETAIL == 'light' else (0, 0)), material=MATERIAL)
 print('形ができました / shape made:', REFINED / 'model.refined.glb')
 '''
 VIEW = '''if 'VIEW_SERVER' in globals():
@@ -107,7 +108,18 @@ Pixal3D が絵から形を作り、そのあと絵の色を形に戻します。
 
 `DETAIL`: `light` は面の数と色の絵を減らした軽い形（同梱の例で 17〜27 MB）、`full` は減らさない形（55〜60 MB）です。ゲームに何個も置くなら `light` にします。
 
-`PAINT_BACK`: 絵に描いていない裏側を、表の色（目や口などの細かい模様は除く）で塗ります。切ると、裏側は Pixal3D の当て推量のままになります（黒っぽくなりがちです）。'''),
+`PAINT_BACK`: 絵に描いていない裏側を、表の色（目や口などの細かい模様は除く）で塗ります。切ると、裏側は Pixal3D の当て推量のままになります（黒っぽくなりがちです）。
+
+`MATERIAL`: 何でできているか。Pixal3D は色のほかに「金属らしさ」と「つや」も当て推量で書き出しますが、絵に対しては外れることがよくあります（きゅうりやカラスが全身金属になる、など）。金属は映り込みで見えるので、明るい物が周りにないゲームの中では黒っぽくなります。ここで選んだ材質に書き直します。
+
+| `MATERIAL` | 向いているもの | やること |
+|---|---|---|
+| `matte`（初期値） | ぬいぐるみ、布、食べ物、動物 | 金属を外す。つやは控えめ |
+| `glossy` | プラスチック、飴、ゴム、ぬれた物 | 金属を外す。つやを強く |
+| `metal` | 剣、缶、ロボット、コイン | Pixal3D が金属と見た所を金属に（ほとんど無ければ全体を金属に） |
+| `as-generated` | 前と同じにしたい時 | 何も変えない |
+
+変えるのは「金属らしさ」と「つや」の 2 つだけで、形と色はそのままです。あとから変えたい時は、3 をやり直さずに `set_material(ROOT, REFINED, JOB, 'glossy')` を実行して、次の手順から続けます。'''),
  ('code', SHAPE),
  ('markdown', '''## 4. 大きさと効果を決める / Size and effect
 
@@ -127,7 +139,7 @@ VALUE = 1 #@param {type:'number'}
 THICKEN = 'auto' #@param ['auto', '1', '1.5', '2', '3']
 LEVEL = 'auto' #@param ['auto', '0', '10', '20', '30', '40', '-10', '-20', '-30', '-40']
 
-MODEL, INFO = finish(REFINED / 'model.refined.glb', JOB / 'item', HEIGHT_M, ITEM_NAME, EFFECT, VALUE, picture=PICTURE, views=JOB / 'generated/model.svviews', thicken=THICKEN, level=LEVEL)
+MODEL, INFO = finish(REFINED / 'model.refined.glb', JOB / 'item', HEIGHT_M, ITEM_NAME, EFFECT, VALUE, picture=PICTURE, views=JOB / 'generated/model.svviews', thicken=THICKEN, level=LEVEL, material=material_of(JOB))
 print(INFO['model'], INFO['size'])
 '''),
  ('markdown', '## 5. 回して見る / Look at it\n\n「人と比べる」で大きさを確かめられます。大きさを変えたい時は、4 だけをやり直します（3 はやり直さなくてよい）。'),
@@ -161,7 +173,7 @@ One picture in, one enemy with bones and six clips out. The picture must show a 
  ('code', '''PICTURE_PATH = '' #@param {type:'string'}
 PICTURE = prepare_picture(str(ROOT / PICTURE_PATH) if PICTURE_PATH.startswith('examples/') else PICTURE_PATH, JOB, 'enemy')
 '''),
- ('markdown', '## 3. 3D の形にする / Make the shape\n\n終わると確認の画像が出ます。腕や翼が体にくっついて見える時は、絵を直すか `SEED` を変えます。\n`PAINT_BACK` を入れておくと、背中が表と同じ体の色になります（切ると黒っぽくなりがちです）。\n`DETAIL`: `light` は軽い形、`full` は減らさない形です。\n同梱のきゅうり兵は、`SEED = 42` だと顔が板のように少し前へ出ます。`SEED = 7` では丸い体になりました。'),
+ ('markdown', '## 3. 3D の形にする / Make the shape\n\n終わると確認の画像が出ます。腕や翼が体にくっついて見える時は、絵を直すか `SEED` を変えます。\n`PAINT_BACK` を入れておくと、背中が表と同じ体の色になります（切ると黒っぽくなりがちです）。\n`DETAIL`: `light` は軽い形、`full` は減らさない形です。\n同梱のきゅうり兵は、`SEED = 42` だと顔が板のように少し前へ出ます。`SEED = 7` では丸い体になりました。\n\n`MATERIAL`: 何でできているか。`matte`（初期値。ぬいぐるみ、食べ物、動物）、`glossy`（プラスチック、飴）、`metal`（ロボット、よろい）、`as-generated`（Pixal3D の当て推量のまま）。Pixal3D は絵のキャラクターを全身金属と見ることがよくあり、金属はゲームの中で黒っぽく見えます。`matte` と `glossy` は金属を外します。あとから変える時は `set_material(ROOT, REFINED, JOB, \'glossy\')` を実行して 4 から続けます。'),
  ('code', SHAPE),
  ('markdown', '''## 4. 骨を入れて、動きを移す / Bones, then the motions
 
@@ -196,7 +208,7 @@ else:
     ENGINE_RIG = Path('/content/image2item/tokenrig-engine')
     run_logged([sys.executable, ROOT / 'reference/setup_l4.py', '--base', ENGINE_RIG, '--rig-only'], JOB / 'setup.log')
     TRANSFER = run_case(ROOT, ENGINE_RIG, REFINED / 'model.refined.glb', JOB, True)
-INFO = enemy_info(ROOT, TRANSFER, ENEMY_NAME, HEIGHT_M, PICTURE, MOVES)
+INFO = enemy_info(ROOT, TRANSFER, ENEMY_NAME, HEIGHT_M, PICTURE, MOVES, material_of(JOB))
 print({k: v['seconds'] for k, v in INFO['clips'].items()})
 '''),
  ('markdown', '''## 5. 動かして見る / Watch it move
