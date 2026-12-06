@@ -1,0 +1,61 @@
+{
+  "schema": "image2item-material-record-v0",
+  "name": "cucumber",
+  "kind": "finished GLB",
+  "material": "matte",
+  "made_by": "the programs listed under \"programs\", run by the command under \"command\"; no file was edited by hand or written by a language model",
+  "command": [
+    "/usr/local/bin/python3",
+    "docs/runs/jobs/material_job.py",
+    "final",
+    "cucumber",
+    "/tmp/pg/cucumber.glb",
+    "/tmp/pg/cucumber.json",
+    "matte",
+    "/home/claude/samples4/cucumber"
+  ],
+  "started_utc": "2026-12-06T10:27:24Z",
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "gpu": null,
+    "note": "CPU only: the shape was not made again"
+  },
+  "programs": {
+    "tools/material.py": "64140ef8f52c46bb19ca6fe2c655649fafe3a058b4c413b714191792e9574464",
+    "tools/colab_runtime.py": "7ab45ed320b1b286a6579ba2d47bdb675d27f65cf2e6d9ffa032f379d8239fc9",
+    "tools/finish_item.py": "bdd3d0a804ebc6affaa47b77ef7517793343182196057f25ad90ab6505b07abd",
+    "docs/runs/jobs/material_job.py": "1b3bbb40d47c8645e384cc7baad23266573c747489defa4bf120ae489388a6a6"
+  },
+  "input": {
+    "glb_sha256": "7d50a27668d3820be91d7396b37bd388ae7297df9231b943156dab25564e43f3",
+    "json_sha256": "89ea14c66b5542520b89dd1993f4c41068a2c23c9537ed4cd4a163693825696e"
+  },
+  "outputs": [
+    {
+      "name": "cucumber.glb",
+      "sha256": "9f4f5ea9523896b192945978aa4ae381dadb89c446bfcee290981d94fde0da2c",
+      "bytes": 35752428
+    },
+    {
+      "name": "cucumber.json",
+      "sha256": "50c3d15e1e5193319a4939acb430b26f431ff5fbbe6450a7fda7628fe4e89661"
+    }
+  ],
+  "material_record": {
+    "chosen": "matte",
+    "generated": {
+      "metal_share": 0.999,
+      "metal_mean": 0.942,
+      "roughness_mean": 0.716
+    },
+    "rule": "material 0: metal removed, roughness not below 0.6",
+    "result": {
+      "metal_share": 0.0,
+      "metal_mean": 0.0,
+      "roughness_mean": 0.736
+    },
+    "needs_reflections": false
+  },
+  "finished_utc": "2026-12-06T10:27:25Z"
+}

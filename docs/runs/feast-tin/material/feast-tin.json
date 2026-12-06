@@ -1,0 +1,41 @@
+{
+  "schema": "hakoniwa-item-v0",
+  "name": "feast-tin",
+  "model": "feast-tin.glb",
+  "effect": "life",
+  "value": 3.0,
+  "size": {
+    "width": 0.6148,
+    "height": 0.6,
+    "depth": 0.6037
+  },
+  "radius": 0.3074,
+  "front": "+Z",
+  "up": "+Y",
+  "origin": "bottom centre",
+  "units": "metres",
+  "scale_applied": 0.72174,
+  "turned_to_front_degrees": 180.0,
+  "sheet_squared_degrees": null,
+  "thin": false,
+  "thickened_by": 1.0,
+  "levelled_degrees": -13.0,
+  "model_sha256": "85ab03e48ef866b25cbcafa0223d0118a958f523d95795ddb7673100acd24dec",
+  "material": {
+    "chosen": "metal",
+    "generated": {
+      "metal_share": 0.669,
+      "metal_mean": 0.639,
+      "roughness_mean": 0.58
+    },
+    "rule": "material 0: metal kept where the generator saw it (67% of the surface)",
+    "result": {
+      "metal_share": 0.669,
+      "metal_mean": 0.669,
+      "roughness_mean": 0.517
+    },
+    "needs_reflections": true
+  },
+  "source_glb_sha256": "a28b2ea15978592c02eb82311e4b68f8f73bbf0ee1b802e0259997eab1f45f3c",
+  "picture_sha256": "b38611b60c2fa3a84a2d7d0214512b252753db4a3f2574a6f1bed839757cd14b"
+}

@@ -1,0 +1,4 @@
+材質 / material: metal
+  生成モデルの判断 / as generated: 金属の面 metal 67%、ざらつき roughness 0.58
+  書き出した値 / written:          金属の面 metal 67%、ざらつき roughness 0.52
+rule: material 0: metal kept where the generator saw it (67% of the surface)

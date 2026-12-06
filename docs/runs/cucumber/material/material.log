@@ -1,0 +1,4 @@
+材質 / material: matte
+  生成モデルの判断 / as generated: 金属の面 metal 100%、ざらつき roughness 0.72
+  書き出した値 / written:          金属の面 metal 0%、ざらつき roughness 0.74
+rule: material 0: metal removed, roughness not below 0.6

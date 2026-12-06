@@ -1,0 +1,79 @@
+{
+  "schema": "hakoniwa-enemy-v0",
+  "name": "crow",
+  "model": "crow.glb",
+  "units": "model units; multiply by scale for metres",
+  "model_height": 0.8874,
+  "height": 1.0,
+  "scale": 1.12683,
+  "front": "+Z",
+  "up": "+Y",
+  "origin": "between the feet, on the ground",
+  "clips": {
+    "idle": {
+      "clip": "Idle_preview",
+      "seconds": 3.042,
+      "loop": true,
+      "speed": 0.0,
+      "rise": 0.0
+    },
+    "flap": {
+      "clip": "Flap_preview",
+      "seconds": 3.042,
+      "loop": true,
+      "speed": 0.0,
+      "rise": 0.0
+    },
+    "hopflap": {
+      "clip": "HopFlap_preview",
+      "seconds": 1.375,
+      "loop": true,
+      "speed": 0.455,
+      "rise": 0.266
+    },
+    "fly": {
+      "clip": "Fly_preview",
+      "seconds": 3.042,
+      "loop": true,
+      "speed": 0.727,
+      "rise": 0.047
+    }
+  },
+  "moves": {
+    "flapper": {
+      "stand": "flap",
+      "move": "hopflap",
+      "note": "the rise of the hop is in the clip"
+    },
+    "flyer": {
+      "stand": "flap",
+      "move": "fly",
+      "note": "the clip keeps the body at the origin: the game sets the height it flies at"
+    }
+  },
+  "status": "complete",
+  "validation": {
+    "direction_gate_passed": null,
+    "numeric_gate_passed": null
+  },
+  "motion_reference_sha256": "c721b6d7727f3d38e852165998a2bb908bbd58bef7d0522f9d314b346c5c3b1c",
+  "motion_license": "CC-BY-4.0",
+  "motion_attribution": "Shiitakemu game-motion reference by Takafumi Nakanishi",
+  "model_sha256": "8f42bf3f85ed27a1dbc8c8371f2c738f46d613f961047338347e3770108315c4",
+  "picture_sha256": "e219df5946d7533a9e712a166a0b607753993e062c45330aff5f3416df355092",
+  "material": {
+    "chosen": "matte",
+    "generated": {
+      "metal_share": 1.0,
+      "metal_mean": 0.995,
+      "roughness_mean": 0.633
+    },
+    "rule": "material 0: metal removed, roughness not below 0.6",
+    "result": {
+      "metal_share": 0.0,
+      "metal_mean": 0.0,
+      "roughness_mean": 0.633
+    },
+    "needs_reflections": false
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "image2item-material-record-v0",
+  "name": "feast-tin",
+  "kind": "item",
+  "material": "metal",
+  "made_by": "the programs listed under \"programs\", run by the command under \"command\"; no file was edited by hand or written by a language model",
+  "command": [
+    "/usr/local/bin/python3",
+    "docs/runs/jobs/material_job.py",
+    "item",
+    "feast-tin",
+    "/tmp/tin3",
+    "examples/item-feast-tin.png",
+    "0.6",
+    "life",
+    "3",
+    "metal",
+    "/home/claude/samples4/feast-tin"
+  ],
+  "started_utc": "2026-12-06T10:27:21Z",
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "gpu": null,
+    "note": "CPU only: the shape was not made again"
+  },
+  "programs": {
+    "tools/material.py": "64140ef8f52c46bb19ca6fe2c655649fafe3a058b4c413b714191792e9574464",
+    "tools/colab_runtime.py": "7ab45ed320b1b286a6579ba2d47bdb675d27f65cf2e6d9ffa032f379d8239fc9",
+    "tools/finish_item.py": "bdd3d0a804ebc6affaa47b77ef7517793343182196057f25ad90ab6505b07abd",
+    "docs/runs/jobs/material_job.py": "1b3bbb40d47c8645e384cc7baad23266573c747489defa4bf120ae489388a6a6"
+  },
+  "input": {
+    "refined_glb_sha256": "57170728d4da4e88ce6546852703b551a5fab7357f324a3e3bc7ac24270535e4",
+    "picture_sha256": "b38611b60c2fa3a84a2d7d0214512b252753db4a3f2574a6f1bed839757cd14b"
+  },
+  "as_generated_glb_sha256": "a1f2b6df064dd9ead61eb418f86144bd296f2f4bf0463228cb73cec3c71ffeb4",
+  "outputs": [
+    {
+      "name": "feast-tin.glb",
+      "sha256": "85ab03e48ef866b25cbcafa0223d0118a958f523d95795ddb7673100acd24dec",
+      "bytes": 22507556
+    },
+    {
+      "name": "feast-tin.json",
+      "sha256": "1bd6f1e8e66782bf1d7a82ea0b8751b0be995958882e35acb3f441857f77a55e"
+    }
+  ],
+  "material_record": {
+    "chosen": "metal",
+    "generated": {
+      "metal_share": 0.669,
+      "metal_mean": 0.639,
+      "roughness_mean": 0.58
+    },
+    "rule": "material 0: metal kept where the generator saw it (67% of the surface)",
+    "result": {
+      "metal_share": 0.669,
+      "metal_mean": 0.669,
+      "roughness_mean": 0.517
+    },
+    "needs_reflections": true
+  },
+  "finished_utc": "2026-12-06T10:27:24Z"
+}

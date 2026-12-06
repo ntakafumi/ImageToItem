@@ -1,0 +1,65 @@
+{
+  "schema": "image2item-material-record-v0",
+  "name": "fish-biscuit",
+  "kind": "item",
+  "material": "matte",
+  "made_by": "the programs listed under \"programs\", run by the command under \"command\"; no file was edited by hand or written by a language model",
+  "command": [
+    "/usr/local/bin/python3",
+    "docs/runs/jobs/material_job.py",
+    "item",
+    "fish-biscuit",
+    "/tmp/fish3",
+    "examples/item-fish-biscuit.png",
+    "0.5",
+    "life",
+    "1",
+    "matte",
+    "/home/claude/samples4/fish-biscuit"
+  ],
+  "started_utc": "2026-12-06T10:27:19Z",
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "gpu": null,
+    "note": "CPU only: the shape was not made again"
+  },
+  "programs": {
+    "tools/material.py": "64140ef8f52c46bb19ca6fe2c655649fafe3a058b4c413b714191792e9574464",
+    "tools/colab_runtime.py": "7ab45ed320b1b286a6579ba2d47bdb675d27f65cf2e6d9ffa032f379d8239fc9",
+    "tools/finish_item.py": "bdd3d0a804ebc6affaa47b77ef7517793343182196057f25ad90ab6505b07abd",
+    "docs/runs/jobs/material_job.py": "1b3bbb40d47c8645e384cc7baad23266573c747489defa4bf120ae489388a6a6"
+  },
+  "input": {
+    "refined_glb_sha256": "9d61cbd23630dfe49cb6cfdbf2bd0fcbc02151fa08613a0222d8ae94d4199020",
+    "picture_sha256": "a44df9a606c062cf0e8a0644509a4edf297ca796140c99e25f02c74f412f7e4d"
+  },
+  "as_generated_glb_sha256": "b8c50756918b06f0037728ff249e097647066aeb5158f3cf71db2390b3cc5b8e",
+  "outputs": [
+    {
+      "name": "fish-biscuit.glb",
+      "sha256": "35e141397014071a627b21653c78ead2a4fff537828163e622df4a19c0fa25a6",
+      "bytes": 12886628
+    },
+    {
+      "name": "fish-biscuit.json",
+      "sha256": "bb1d637fbfd567cb8ec9f04820e1b628eb44693162c78fed2d7f0c5d269ee00f"
+    }
+  ],
+  "material_record": {
+    "chosen": "matte",
+    "generated": {
+      "metal_share": 0.0,
+      "metal_mean": 0.0,
+      "roughness_mean": 0.88
+    },
+    "rule": "material 0: metal removed, roughness not below 0.6",
+    "result": {
+      "metal_share": 0.0,
+      "metal_mean": 0.0,
+      "roughness_mean": 0.88
+    },
+    "needs_reflections": false
+  },
+  "finished_utc": "2026-12-06T10:27:21Z"
+}

@@ -31,7 +31,7 @@ The records say which machine each step ran on. Where `machine.colab` is `true`,
 
 ## The record of each sample
 
-All four are records of runs from picture to finished file on Google Colab (NVIDIA L4) with **the programs exactly as they are in the repository now**: every SHA-256 under `programs` matches the same file here. The README's pictures and video show these four outputs.
+All four are records of runs from picture to finished file on Google Colab (NVIDIA L4), taken on 4 December 2026 with the programs as they were in the repository then (v0.1.0). Since then the material step was added, which changed five of the 36 files listed under `programs` (`tools/colab_runtime.py`, `tools/finish_item.py` and the three viewers in `reference/`); the other 31 still match the repository. The README's pictures and video show these four outputs; the sample GLBs now have the material step run on them (see the end of this page).
 
 | Sample | Folder | Start → end (UTC) | SHA-256 of the GLB that came out (first 16 characters) |
 |---|---|---|---|
@@ -45,3 +45,22 @@ All four are records of runs from picture to finished file on Google Colab (NVID
 - **The cucumber soldier (SEED 7)** is a run with the same programs that stopped at the direction check after the bones went in. Having stopped part-way it has no `run-record.json`, only the output (`console.log`). The run that did not work is kept too.
 - The same picture and the same `SEED` do not give the same GLB to the last bit from run to run (the crow, run twice, had the same number of faces and the same file size, and a different SHA-256).
 - The scripts that took the records are in [`jobs/`](jobs/) (they call the same functions as the notebooks in the same order, then write the record).
+
+## The material step (added 6 December 2026)
+
+The runs above were made before Image2Item had the `MATERIAL` setting, and in them the cucumber soldier and the crow came out as metal all over (Pixal3D's guess). The samples now are **those same outputs with the material step run on them**. The shapes were not made again, so this step ran on a CPU (it needs no GPU), not on Colab.
+
+Each sample's `material/` folder holds `material-record.json` (the command, the SHA-256 of the programs, of what went in and of what came out, and the values measured before and after), `material.log` (what the step printed) and the JSON that goes with the GLB.
+
+| Sample | `MATERIAL` | How | SHA-256 of the GLB before → after (first 16 characters) |
+|---|---|---|---|
+| Cucumber soldier | `matte` | `tools/material.py` on the finished GLB | `7d50a27668d3820b` → `9f4f5ea9523896b1` |
+| Crow | `matte` | `tools/material.py` on the finished GLB | `fa79a95fe2d16bf9` → `8f42bf3f85ed27a1` |
+| Fish biscuit | `matte` | the notebook's steps from `model.refined.glb`: material, then finish | `b8c50756918b06f0` → `35e141397014071a` |
+| Feast tin | `metal` | the notebook's steps from `model.refined.glb`: material, then finish | `a1f2b6df064dd9ea` → `85ab03e48ef866b2` |
+
+- For the two items the step was run twice from the run's `model.refined.glb`: once with `as-generated`, which gave a GLB with **the same SHA-256 as the published one** (`as_generated_glb_sha256` in the record), and once with the chosen material.
+- For the two enemies, `model.refined.glb` of the runs was not kept, so the tool was applied to the finished GLB. For the rule-based wing bones it was checked (on another crow shape) that choosing the material before the bones and applying it afterwards give the same file, byte for byte. For the arms-and-legs bones (TokenRig) that has not been checked.
+- Only the metallic-roughness picture inside the GLB changes; every other part of the file is identical (compared buffer view by buffer view).
+- **The programs have changed since the Colab runs**: `tools/colab_runtime.py`, `tools/finish_item.py`, `build_notebook.py` and the three viewers in `reference/` now have the material step, and `tools/material.py` is new. So the SHA-256 of those files under `programs` in the four `run-record.json` no longer match the repository; the other files still do. A run from picture to finished file on Colab with the `MATERIAL` setting has not been made yet.
+- The script is [`jobs/material_job.py`](jobs/material_job.py).

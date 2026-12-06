@@ -1,0 +1,87 @@
+{
+  "schema": "hakoniwa-enemy-v0",
+  "name": "cucumber",
+  "model": "cucumber.glb",
+  "units": "model units; multiply by scale for metres",
+  "model_height": 2.2,
+  "height": 1.0,
+  "scale": 0.454545,
+  "front": "+Z",
+  "up": "+Y",
+  "origin": "between the feet, on the ground",
+  "clips": {
+    "idle": {
+      "clip": "Idle_preview",
+      "seconds": 3.042,
+      "loop": true,
+      "speed": 0.0,
+      "rise": 0.0
+    },
+    "walk": {
+      "clip": "Walk_preview",
+      "seconds": 1.042,
+      "loop": true,
+      "speed": 0.364,
+      "rise": 0.03
+    },
+    "hop": {
+      "clip": "Hop_preview",
+      "seconds": 1.375,
+      "loop": true,
+      "speed": 0.455,
+      "rise": 0.266
+    },
+    "flap": {
+      "clip": "Flap_preview",
+      "seconds": 3.042,
+      "loop": true,
+      "speed": 0.0,
+      "rise": 0.0
+    },
+    "hopflap": {
+      "clip": "HopFlap_preview",
+      "seconds": 1.375,
+      "loop": true,
+      "speed": 0.455,
+      "rise": 0.266
+    },
+    "fly": {
+      "clip": "Fly_preview",
+      "seconds": 3.042,
+      "loop": true,
+      "speed": 0.727,
+      "rise": 0.047
+    }
+  },
+  "moves": {
+    "walker": {
+      "stand": "idle",
+      "move": "walk"
+    }
+  },
+  "status": "complete_with_warnings",
+  "validation": {
+    "direction_gate_passed": true,
+    "numeric_gate_passed": false
+  },
+  "motion_reference_sha256": "c721b6d7727f3d38e852165998a2bb908bbd58bef7d0522f9d314b346c5c3b1c",
+  "motion_license": "CC-BY-4.0",
+  "motion_attribution": "Shiitakemu game-motion reference by Takafumi Nakanishi",
+  "model_sha256": "9f4f5ea9523896b192945978aa4ae381dadb89c446bfcee290981d94fde0da2c",
+  "picture_sha256": "099b4356946721a6863dd2a93be6f4c63897842d70004e68ec59f79f6912e689",
+  "material": {
+    "chosen": "matte",
+    "generated": {
+      "metal_share": 0.999,
+      "metal_mean": 0.942,
+      "roughness_mean": 0.716
+    },
+    "rule": "material 0: metal removed, roughness not below 0.6",
+    "result": {
+      "metal_share": 0.0,
+      "metal_mean": 0.0,
+      "roughness_mean": 0.736
+    },
+    "needs_reflections": false
+  }
+}
