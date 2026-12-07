@@ -20,6 +20,9 @@ Software and model weights fetched when a notebook runs keep their own terms: se
 and THIRD_PARTY_NOTICES.md. A license on this code gives no rights in a picture you put in,
 and does not by itself settle the rights in what comes out.
 
+The separate ZeroGPU prototype mentioned in the README uses third-party software
+and model resources under their respective terms. See LICENSING.md.
+
 The MIT License text follows for the original code and documentation.
 
 MIT License

@@ -45,3 +45,9 @@ extent copyright applies. Takanyan, Taka and the Shiitakemu are not licensed her
 
 Rights in a picture you put in stay with whoever holds them. Put in only pictures you may use and
 transform. Neither MIT nor CC BY gives rights in someone else's character.
+
+## Separate ZeroGPU prototype
+
+The README reports a private experiment using TripoSR's code and official weights.
+That hosted environment, its background-removal dependencies and model weights are outside this repository's distribution.
+Check their upstream terms before deploying a public service. The licenses for notebook 03 and the included sample illustrations and motions remain as listed above.

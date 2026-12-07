@@ -55,6 +55,13 @@ HakoniwaCityで敵のモデルを操作キャラとして試す場合は、GLB�
 CPUでの画像生成と高精細設定 `detail` の完走は未確認です。
 以下のギャラリーは、L4版のPixal3Dを用いた出力です。
 
+## ZeroGPUでの試作
+
+非公開のHugging Face Spaceで魚ビスケットときゅうり兵の画像を受け付け、頂点色付きGLBを生成しました。2つともダウンロードし、Chromeで3D表示を確認しました。
+ZeroGPUで確認した範囲は静止モデルです。骨入れと歩行モーション付きの敵は、上のColab T4版で作れます。ZeroGPUでの歩行とitch.io連携は検証中です。
+
+[Image2Itemの使い方と実装を解説したZenn記事](https://zenn.dev/nakanishitf/articles/0932f25821d498)
+
 ## 絵を 1 枚入れると、ゲームの部品が出てくる
 
 絵から 3D の形を作る道具は、たくさんあります。Image2Item は、**ゲームにそのまま置ける**所まで進めます。

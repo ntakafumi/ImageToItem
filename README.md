@@ -54,6 +54,13 @@ See [T4 run records](docs/runs/t4/README.md) for timings, SHA-256 and validation
 CPU image generation and the `detail` profile have yet to be verified.
 The examples in the gallery below use the L4 Pixal3D workflow.
 
+## ZeroGPU prototype
+
+A private Hugging Face Space accepted the fish biscuit and cucumber illustrations and returned downloadable, vertex-coloured GLBs. Both files were opened and rendered in Chrome.
+The Space currently exports static meshes. The walking-enemy pipeline, including rigging and motion transfer, is available in the Colab T4 notebook above. The ZeroGPU walking and itch.io workflows are still under evaluation.
+
+[Image2Item walkthrough in Japanese](https://zenn.dev/nakanishitf/articles/0932f25821d498)
+
 ## One drawing in. A game piece out.
 
 Plenty of tools turn a picture into a 3D shape. Image2Item goes on until the thing can be **dropped into a game**.
